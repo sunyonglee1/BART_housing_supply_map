@@ -17,7 +17,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_77cb40fa029e897bcd0df9d8bcebc2b7 {
+                #map_ba5ae3bc50792adf8b5c7d1443b3ff67 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -50,110 +50,21 @@
             </script>
 
         
-    
-                    <style>
-                        .foliumtooltip {
-                            
-                        }
-                       .foliumtooltip table{
-                            margin: auto;
-                        }
-                        .foliumtooltip tr{
-                            text-align: left;
-                        }
-                        .foliumtooltip th{
-                            padding: 2px; padding-right: 8px;
-                        }
-                    </style>
-            
-    
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-    <script>$( function() {
-        $( ".maplegend" ).draggable({
-            start: function (event, ui) {
-                $(this).css({
-                    right: "auto",
-                    top: "auto",
-                    bottom: "auto"
-                });
-            }
-        });
-    });
-    </script>
-    <style type='text/css'>
-      .maplegend {
-        position: absolute;
-        z-index:9999;
-        background-color: rgba(255, 255, 255, .8);
-        border-radius: 5px;
-        box-shadow: 0 0 15px rgba(0,0,0,0.2);
-        padding: 10px;
-        font: 12px/14px Arial, Helvetica, sans-serif;
-        right: 10px;
-        bottom: 20px;
-      }
-      .maplegend .legend-title {
-        text-align: left;
-        margin-bottom: 5px;
-        font-weight: bold;
-        }
-      .maplegend .legend-scale ul {
-        margin: 0;
-        margin-bottom: 0px;
-        padding: 0;
-        float: left;
-        list-style: none;
-        }
-      .maplegend .legend-scale ul li {
-        list-style: none;
-        margin-left: 0;
-        line-height: 16px;
-        margin-bottom: 2px;
-        }
-      .maplegend ul.legend-labels li span {
-        display: block;
-        float: left;
-        height: 14px;
-        width: 14px;
-        margin-right: 5px;
-        margin-left: 0;
-        border: 0px solid #ccc;
-        }
-      .maplegend .legend-source {
-        color: #777;
-        clear: both;
-        }
-      .maplegend a {
-        color: #777;
-        }
-    </style>
-    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
 </head>
 <body>
     
     
-    <div id='maplegend Total station exits, 2016–2024' class='maplegend'>
-        <div class='legend-title'>Total station exits, 2016–2024</div>
-        <div class='legend-scale'>
-            <ul class='legend-labels'>
-                <li><span style='background:#FDB515'></span>Less busy</li>
-                <li><span style='background:#3B7EA1'></span>Medium</li>
-                <li><span style='background:#D62728'></span>Busiest</li>
-            </ul>
-        </div>
-    </div>
-    
-    
-            <div class="folium-map" id="map_77cb40fa029e897bcd0df9d8bcebc2b7" ></div>
+            <div class="folium-map" id="map_ba5ae3bc50792adf8b5c7d1443b3ff67" ></div>
         
 </body>
 <script>
     
     
-            var map_77cb40fa029e897bcd0df9d8bcebc2b7 = L.map(
-                "map_77cb40fa029e897bcd0df9d8bcebc2b7",
+            var map_ba5ae3bc50792adf8b5c7d1443b3ff67 = L.map(
+                "map_ba5ae3bc50792adf8b5c7d1443b3ff67",
                 {
-                    center: [37.76054250000005, -122.124498733],
+                    center: [37.75, -122.2],
                     crs: L.CRS.EPSG3857,
                     ...{
   "zoom": 10,
@@ -163,130 +74,12 @@
 
                 }
             );
-            L.control.scale().addTo(map_77cb40fa029e897bcd0df9d8bcebc2b7);
 
             
 
         
     
-            map_77cb40fa029e897bcd0df9d8bcebc2b7.fitBounds(
-                [[37.502171, -122.469081], [38.0189140000001, -121.779916466]],
-                {}
-            );
-        
-    
-        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_styler(feature) {
-            switch(feature.id) {
-                case "0": case "3": case "15": case "16": case "21": case "22": case "34": case "35": case "37": case "39": case "40": case "43": case "44": case "45": case "46": case "47": 
-                    return {"color": "black", "fillColor": "#FDB515", "fillOpacity": 0.9, "weight": 1};
-                case "1": case "4": case "6": case "7": case "8": case "10": case "24": case "25": case "26": case "27": case "28": case "29": case "30": case "32": case "33": case "36": 
-                    return {"color": "black", "fillColor": "#D62728", "fillOpacity": 0.9, "weight": 1};
-                default:
-                    return {"color": "black", "fillColor": "#3B7EA1", "fillOpacity": 0.9, "weight": 1};
-            }
-        }
-        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_highlighter(feature) {
-            switch(feature.id) {
-                default:
-                    return {"fillOpacity": 0.75};
-            }
-        }
-        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_pointToLayer(feature, latlng) {
-            var opts = {
-  "stroke": true,
-  "color": "#3388ff",
-  "weight": 3,
-  "opacity": 1.0,
-  "lineCap": "round",
-  "lineJoin": "round",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "#3388ff",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "bubblingMouseEvents": true,
-  "radius": 6,
-};
-            
-            let style = geo_json_f5d268246eb38c4572f3818ba5efe9d2_styler(feature)
-            Object.assign(opts, style)
-            
-            return new L.CircleMarker(latlng, opts)
-        }
-
-        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_onEachFeature(feature, layer) {
-
-            layer.on({
-                mouseout: function(e) {
-                    if(typeof e.target.setStyle === "function"){
-                            geo_json_f5d268246eb38c4572f3818ba5efe9d2.resetStyle(e.target);
-                    }
-                },
-                mouseover: function(e) {
-                    if(typeof e.target.setStyle === "function"){
-                        const highlightStyle = geo_json_f5d268246eb38c4572f3818ba5efe9d2_highlighter(e.target.feature)
-                        e.target.setStyle(highlightStyle);
-                    }
-                },
-            });
-        };
-        var geo_json_f5d268246eb38c4572f3818ba5efe9d2 = L.geoJson(null, {
-                onEachFeature: geo_json_f5d268246eb38c4572f3818ba5efe9d2_onEachFeature,
-            
-                style: geo_json_f5d268246eb38c4572f3818ba5efe9d2_styler,
-                pointToLayer: geo_json_f5d268246eb38c4572f3818ba5efe9d2_pointToLayer,
-            ...{
-}
-        });
-
-        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_add (data) {
-            geo_json_f5d268246eb38c4572f3818ba5efe9d2
-                .addData(data);
-        }
-            geo_json_f5d268246eb38c4572f3818ba5efe9d2_add({"bbox": [-122.469081, 37.502171, -121.779916466, 38.0189140000001], "features": [{"bbox": [-122.353099, 37.936853, -122.353099, 37.936853], "geometry": {"coordinates": [-122.353099, 37.936853], "type": "Point"}, "id": "0", "properties": {"2016": 1296723.0, "2017": 1230615.0, "2018": 1198322.0, "2019": 1255080.0, "2020": 494306.0, "2021": 428026.0, "2022": 593327.0, "2023": 654337.0, "2024": 327496.0, "Station": "Richmond", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 7478232.0, "x": -122.353099, "y": 37.936853}, "type": "Feature"}, {"bbox": [-122.316794, 37.9250860000001, -122.316794, 37.9250860000001], "geometry": {"coordinates": [-122.316794, 37.9250860000001], "type": "Point"}, "id": "1", "properties": {"2016": 2675888.0, "2017": 2532622.0, "2018": 2394133.0, "2019": 2264155.0, "2020": 752875.0, "2021": 598682.0, "2022": 949346.0, "2023": 1060615.0, "2024": 540734.0, "Station": "El Cerrito del Norte", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 13769050.0, "x": -122.316794, "y": 37.925086}, "type": "Feature"}, {"bbox": [-122.298904, 37.902632, -122.298904, 37.902632], "geometry": {"coordinates": [-122.298904, 37.902632], "type": "Point"}, "id": "2", "properties": {"2016": 1527474.0, "2017": 1467789.0, "2018": 1418641.0, "2019": 1394462.0, "2020": 384980.0, "2021": 313034.0, "2022": 507783.0, "2023": 589094.0, "2024": 304509.0, "Station": "El Cerrito Plaza", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 7907766.0, "x": -122.298904, "y": 37.902632}, "type": "Feature"}, {"bbox": [-122.28344, 37.8739670000001, -122.28344, 37.8739670000001], "geometry": {"coordinates": [-122.28344, 37.8739670000001], "type": "Point"}, "id": "3", "properties": {"2016": 1440290.0, "2017": 1364801.0, "2018": 1286411.0, "2019": 1240495.0, "2020": 303436.0, "2021": 233008.0, "2022": 425763.0, "2023": 509938.0, "2024": 242938.0, "Station": "North Berkeley", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 7047080.0, "x": -122.28344, "y": 37.873967}, "type": "Feature"}, {"bbox": [-122.268133, 37.870104, -122.268133, 37.870104], "geometry": {"coordinates": [-122.268133, 37.870104], "type": "Point"}, "id": "4", "properties": {"2016": 4183087.0, "2017": 3879579.0, "2018": 3561621.0, "2019": 3432223.0, "2020": 863786.0, "2021": 742024.0, "2022": 1370265.0, "2023": 1537157.0, "2024": 789211.0, "Station": "Downtown Berkeley", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 20358953.0, "x": -122.268133, "y": 37.870104}, "type": "Feature"}, {"bbox": [-122.270062, 37.8528030000001, -122.270062, 37.8528030000001], "geometry": {"coordinates": [-122.270062, 37.8528030000001], "type": "Point"}, "id": "5", "properties": {"2016": 1667223.0, "2017": 1565970.0, "2018": 1492022.0, "2019": 1433297.0, "2020": 388879.0, "2021": 288449.0, "2022": 474088.0, "2023": 566745.0, "2024": 286735.0, "Station": "Ashby", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 8163408.0, "x": -122.270062, "y": 37.852803}, "type": "Feature"}, {"bbox": [-122.26704, 37.829065, -122.26704, 37.829065], "geometry": {"coordinates": [-122.26704, 37.829065], "type": "Point"}, "id": "6", "properties": {"2016": 2787639.0, "2017": 2685723.0, "2018": 2512469.0, "2019": 2523919.0, "2020": 742399.0, "2021": 575339.0, "2022": 919244.0, "2023": 1054827.0, "2024": 539462.0, "Station": "MacArthur", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 14341021.0, "x": -122.26704, "y": 37.829065}, "type": "Feature"}, {"bbox": [-122.268602, 37.80835, -122.268602, 37.80835], "geometry": {"coordinates": [-122.268602, 37.80835], "type": "Point"}, "id": "7", "properties": {"2016": 3752820.0, "2017": 3715442.0, "2018": 3667027.0, "2019": 3673865.0, "2020": 959114.0, "2021": 572635.0, "2022": 1030345.0, "2023": 1278613.0, "2024": 652368.0, "Station": "19th St. Oakland", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 19302229.0, "x": -122.268602, "y": 37.80835}, "type": "Feature"}, {"bbox": [-122.27145, 37.803768, -122.27145, 37.803768], "geometry": {"coordinates": [-122.27145, 37.803768], "type": "Point"}, "id": "8", "properties": {"2016": 4010670.0, "2017": 3881141.0, "2018": 3827215.0, "2019": 3876029.0, "2020": 1022014.0, "2021": 647696.0, "2022": 1127289.0, "2023": 1340809.0, "2024": 710924.0, "Station": "12th St. Oakland City Center", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 20443787.0, "x": -122.27145, "y": 37.803768}, "type": "Feature"}, {"bbox": [-122.26518, 37.797027, -122.26518, 37.797027], "geometry": {"coordinates": [-122.26518, 37.797027], "type": "Point"}, "id": "9", "properties": {"2016": 2176019.0, "2017": 2086942.0, "2018": 2095523.0, "2019": 2011639.0, "2020": 608591.0, "2021": 485415.0, "2022": 764530.0, "2023": 853879.0, "2024": 439715.0, "Station": "Lake Merritt", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11522253.0, "x": -122.26518, "y": 37.797027}, "type": "Feature"}, {"bbox": [-122.224175, 37.7748360000001, -122.224175, 37.7748360000001], "geometry": {"coordinates": [-122.224175, 37.7748360000001], "type": "Point"}, "id": "10", "properties": {"2016": 2616905.0, "2017": 2452102.0, "2018": 2403206.0, "2019": 2294535.0, "2020": 863140.0, "2021": 769768.0, "2022": 1035356.0, "2023": 1105941.0, "2024": 564270.0, "Station": "Fruitvale", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 14105223.0, "x": -122.224175, "y": 37.774836}, "type": "Feature"}, {"bbox": [-122.196869, 37.7536610000001, -122.196869, 37.7536610000001], "geometry": {"coordinates": [-122.196869, 37.7536610000001], "type": "Point"}, "id": "11", "properties": {"2016": 2370795.0, "2017": 2150529.0, "2018": 2128904.0, "2019": 1926350.0, "2020": 536155.0, "2021": 560648.0, "2022": 754397.0, "2023": 762690.0, "2024": 360440.0, "Station": "Coliseum/Oakland Airport", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11550908.0, "x": -122.196869, "y": 37.753661}, "type": "Feature"}, {"bbox": [-122.160844, 37.7219470000001, -122.160844, 37.7219470000001], "geometry": {"coordinates": [-122.160844, 37.7219470000001], "type": "Point"}, "id": "12", "properties": {"2016": 1853492.0, "2017": 1814174.0, "2018": 1809196.0, "2019": 1774673.0, "2020": 601264.0, "2021": 529255.0, "2022": 781551.0, "2023": 895640.0, "2024": 473683.0, "Station": "San Leandro", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10532928.0, "x": -122.160844, "y": 37.721947}, "type": "Feature"}, {"bbox": [-122.126514, 37.696924, -122.126514, 37.696924], "geometry": {"coordinates": [-122.126514, 37.696924], "type": "Point"}, "id": "13", "properties": {"2016": 1780092.0, "2017": 1685946.0, "2018": 1610256.0, "2019": 1540251.0, "2020": 545721.0, "2021": 466396.0, "2022": 669401.0, "2023": 729802.0, "2024": 370835.0, "Station": "Bay Fair", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9398700.0, "x": -122.126514, "y": 37.696924}, "type": "Feature"}, {"bbox": [-122.087018, 37.669723, -122.087018, 37.669723], "geometry": {"coordinates": [-122.087018, 37.669723], "type": "Point"}, "id": "14", "properties": {"2016": 1498467.0, "2017": 1408040.0, "2018": 1342219.0, "2019": 1311179.0, "2020": 437610.0, "2021": 362104.0, "2022": 544267.0, "2023": 609623.0, "2024": 314763.0, "Station": "Hayward", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 7828272.0, "x": -122.087018, "y": 37.669723}, "type": "Feature"}, {"bbox": [-122.057189, 37.634375, -122.057189, 37.634375], "geometry": {"coordinates": [-122.057189, 37.634375], "type": "Point"}, "id": "15", "properties": {"2016": 892731.0, "2017": 842657.0, "2018": 845461.0, "2019": 829373.0, "2020": 285657.0, "2021": 233686.0, "2022": 349450.0, "2023": 381855.0, "2024": 194845.0, "Station": "South Hayward", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4855715.0, "x": -122.057189, "y": 37.634375}, "type": "Feature"}, {"bbox": [-122.017388, 37.59063, -122.017388, 37.59063], "geometry": {"coordinates": [-122.017388, 37.59063], "type": "Point"}, "id": "16", "properties": {"2016": 1417816.0, "2017": 1362272.0, "2018": 1334889.0, "2019": 1306889.0, "2020": 347988.0, "2021": 248057.0, "2022": 413924.0, "2023": 503071.0, "2024": 262038.0, "Station": "Union City", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 7196944.0, "x": -122.017388, "y": 37.59063}, "type": "Feature"}, {"bbox": [-121.976608, 37.557465, -121.976608, 37.557465], "geometry": {"coordinates": [-121.976608, 37.557465], "type": "Point"}, "id": "17", "properties": {"2016": 2684544.0, "2017": 2145294.0, "2018": 1859304.0, "2019": 1623878.0, "2020": 409438.0, "2021": 257852.0, "2022": 444337.0, "2023": 556271.0, "2024": 286130.0, "Station": "Fremont", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10267048.0, "x": -121.976608, "y": 37.557465}, "type": "Feature"}, {"bbox": [-122.029095, 37.973737, -122.029095, 37.973737], "geometry": {"coordinates": [-122.029095, 37.973737], "type": "Point"}, "id": "18", "properties": {"2016": 1807737.0, "2017": 1725107.0, "2018": 1645777.0, "2019": 1569535.0, "2020": 499273.0, "2021": 403332.0, "2022": 593500.0, "2023": 689318.0, "2024": 363573.0, "Station": "Concord", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9297152.0, "x": -122.029095, "y": 37.973737}, "type": "Feature"}, {"bbox": [-122.056012, 37.9284680000001, -122.056012, 37.9284680000001], "geometry": {"coordinates": [-122.056012, 37.9284680000001], "type": "Point"}, "id": "19", "properties": {"2016": 2110440.0, "2017": 2082266.0, "2018": 2094487.0, "2019": 2051681.0, "2020": 518154.0, "2021": 325878.0, "2022": 543721.0, "2023": 630205.0, "2024": 339752.0, "Station": "Pleasant Hill/Contra Costa Centre", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10696584.0, "x": -122.056012, "y": 37.928468}, "type": "Feature"}, {"bbox": [-122.067527, 37.905522, -122.067527, 37.905522], "geometry": {"coordinates": [-122.067527, 37.905522], "type": "Point"}, "id": "20", "properties": {"2016": 2111294.0, "2017": 2064841.0, "2018": 1958681.0, "2019": 1854563.0, "2020": 476359.0, "2021": 361007.0, "2022": 615004.0, "2023": 736467.0, "2024": 405189.0, "Station": "Walnut Creek", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10583405.0, "x": -122.067527, "y": 37.905522}, "type": "Feature"}, {"bbox": [-122.12463, 37.893176, -122.12463, 37.893176], "geometry": {"coordinates": [-122.12463, 37.893176], "type": "Point"}, "id": "21", "properties": {"2016": 1113066.0, "2017": 1034077.0, "2018": 996431.0, "2019": 988941.0, "2020": 240161.0, "2021": 177765.0, "2022": 332219.0, "2023": 415269.0, "2024": 228320.0, "Station": "Lafayette", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5526249.0, "x": -122.12463, "y": 37.893176}, "type": "Feature"}, {"bbox": [-122.183791, 37.878361, -122.183791, 37.878361], "geometry": {"coordinates": [-122.183791, 37.878361], "type": "Point"}, "id": "22", "properties": {"2016": 908541.0, "2017": 874873.0, "2018": 860979.0, "2019": 860696.0, "2020": 188453.0, "2021": 132962.0, "2022": 254613.0, "2023": 319875.0, "2024": 175280.0, "Station": "Orinda", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4576272.0, "x": -122.183791, "y": 37.878361}, "type": "Feature"}, {"bbox": [-122.251371, 37.844702, -122.251371, 37.844702], "geometry": {"coordinates": [-122.251371, 37.844702], "type": "Point"}, "id": "23", "properties": {"2016": 1836575.0, "2017": 1752034.0, "2018": 1657006.0, "2019": 1621172.0, "2020": 385858.0, "2021": 305861.0, "2022": 558261.0, "2023": 678017.0, "2024": 372105.0, "Station": "Rockridge", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9166889.0, "x": -122.251371, "y": 37.844702}, "type": "Feature"}, {"bbox": [-122.29514, 37.804872, -122.29514, 37.804872], "geometry": {"coordinates": [-122.29514, 37.804872], "type": "Point"}, "id": "24", "properties": {"2016": 2201645.0, "2017": 2196793.0, "2018": 2187519.0, "2019": 2149300.0, "2020": 655434.0, "2021": 536148.0, "2022": 846159.0, "2023": 953988.0, "2024": 519493.0, "Station": "West Oakland", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 12246479.0, "x": -122.29514, "y": 37.804872}, "type": "Feature"}, {"bbox": [-122.39702, 37.792874, -122.39702, 37.792874], "geometry": {"coordinates": [-122.39702, 37.792874], "type": "Point"}, "id": "25", "properties": {"2016": 13742439.0, "2017": 13342721.0, "2018": 13375346.0, "2019": 13394563.0, "2020": 3089815.0, "2021": 1883339.0, "2022": 3858339.0, "2023": 4629155.0, "2024": 2417013.0, "Station": "Embarcadero", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 69732730.0, "x": -122.39702, "y": 37.792874}, "type": "Feature"}, {"bbox": [-122.401066, 37.789405, -122.401066, 37.789405], "geometry": {"coordinates": [-122.401066, 37.789405], "type": "Point"}, "id": "26", "properties": {"2016": 12789852.0, "2017": 12278501.0, "2018": 12338626.0, "2019": 12265311.0, "2020": 2975687.0, "2021": 1744256.0, "2022": 3163628.0, "2023": 3790307.0, "2024": 1963786.0, "Station": "Montgomery St.", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 63309954.0, "x": -122.401066, "y": 37.789405}, "type": "Feature"}, {"bbox": [-122.407974, 37.7844710000001, -122.407974, 37.7844710000001], "geometry": {"coordinates": [-122.407974, 37.7844710000001], "type": "Point"}, "id": "27", "properties": {"2016": 9470204.0, "2017": 8822103.0, "2018": 8371269.0, "2019": 8050643.0, "2020": 2171918.0, "2021": 1906781.0, "2022": 3094313.0, "2023": 3533817.0, "2024": 1713663.0, "Station": "Powell St.", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 47134711.0, "x": -122.407974, "y": 37.784471}, "type": "Feature"}, {"bbox": [-122.414123, 37.779732, -122.414123, 37.779732], "geometry": {"coordinates": [-122.414123, 37.779732], "type": "Point"}, "id": "28", "properties": {"2016": 6969717.0, "2017": 6835716.0, "2018": 6586859.0, "2019": 6599521.0, "2020": 1873634.0, "2021": 1397805.0, "2022": 2250908.0, "2023": 2542875.0, "2024": 1305871.0, "Station": "Civic Center/UN Plaza", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 36362906.0, "x": -122.414123, "y": 37.779732}, "type": "Feature"}, {"bbox": [-122.419694, 37.7650620000001, -122.419694, 37.7650620000001], "geometry": {"coordinates": [-122.419694, 37.7650620000001], "type": "Point"}, "id": "29", "properties": {"2016": 4038659.0, "2017": 3846577.0, "2018": 3714485.0, "2019": 3825818.0, "2020": 1140212.0, "2021": 945080.0, "2022": 1510328.0, "2023": 1712724.0, "2024": 877303.0, "Station": "16th St. Mission", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 21611186.0, "x": -122.419694, "y": 37.765062}, "type": "Feature"}, {"bbox": [-122.418143, 37.7524700000001, -122.418143, 37.7524700000001], "geometry": {"coordinates": [-122.418143, 37.7524700000001], "type": "Point"}, "id": "30", "properties": {"2016": 4009740.0, "2017": 3728202.0, "2018": 3646040.0, "2019": 3588288.0, "2020": 1077857.0, "2021": 920558.0, "2022": 1445506.0, "2023": 1629392.0, "2024": 847821.0, "Station": "24th St. Mission", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 20893404.0, "x": -122.418143, "y": 37.75247}, "type": "Feature"}, {"bbox": [-122.433817, 37.733064, -122.433817, 37.733064], "geometry": {"coordinates": [-122.433817, 37.733064], "type": "Point"}, "id": "31", "properties": {"2016": 2259398.0, "2017": 2143717.0, "2018": 2108780.0, "2019": 2060603.0, "2020": 577239.0, "2021": 443378.0, "2022": 756176.0, "2023": 908442.0, "2024": 464590.0, "Station": "Glen Park", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11722323.0, "x": -122.433817, "y": 37.733064}, "type": "Feature"}, {"bbox": [-122.447506, 37.721585, -122.447506, 37.721585], "geometry": {"coordinates": [-122.447506, 37.721585], "type": "Point"}, "id": "32", "properties": {"2016": 3245209.0, "2017": 2980014.0, "2018": 2966631.0, "2019": 2868862.0, "2020": 891021.0, "2021": 667088.0, "2022": 1010854.0, "2023": 1110749.0, "2024": 562801.0, "Station": "Balboa Park", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 16303229.0, "x": -122.447506, "y": 37.721585}, "type": "Feature"}, {"bbox": [-122.469081, 37.7061210000001, -122.469081, 37.7061210000001], "geometry": {"coordinates": [-122.469081, 37.7061210000001], "type": "Point"}, "id": "33", "properties": {"2016": 2853826.0, "2017": 2608041.0, "2018": 2715913.0, "2019": 2712010.0, "2020": 799149.0, "2021": 623954.0, "2022": 1057073.0, "2023": 1250651.0, "2024": 653187.0, "Station": "Daly City", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 15273804.0, "x": -122.469081, "y": 37.706121}, "type": "Feature"}, {"bbox": [-122.466233, 37.684638, -122.466233, 37.684638], "geometry": {"coordinates": [-122.466233, 37.684638], "type": "Point"}, "id": "34", "properties": {"2016": 1291995.0, "2017": 1213757.0, "2018": 1187441.0, "2019": 1183754.0, "2020": 344092.0, "2021": 254499.0, "2022": 405084.0, "2023": 425948.0, "2024": 213582.0, "Station": "Colma", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 6520152.0, "x": -122.466233, "y": 37.684638}, "type": "Feature"}, {"bbox": [-122.075602, 37.690746, -122.075602, 37.690746], "geometry": {"coordinates": [-122.075602, 37.690746], "type": "Point"}, "id": "35", "properties": {"2016": 876876.0, "2017": 830686.0, "2018": 820747.0, "2019": 798389.0, "2020": 221017.0, "2021": 168656.0, "2022": 288300.0, "2023": 332188.0, "2024": 173738.0, "Station": "Castro Valley", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4510597.0, "x": -122.075602, "y": 37.690746}, "type": "Feature"}, {"bbox": [-121.899179, 37.701687, -121.899179, 37.701687], "geometry": {"coordinates": [-121.899179, 37.701687], "type": "Point"}, "id": "36", "properties": {"2016": 2381974.0, "2017": 2357299.0, "2018": 2360228.0, "2019": 2323169.0, "2020": 562720.0, "2021": 376708.0, "2022": 664718.0, "2023": 829752.0, "2024": 431687.0, "Station": "Dublin/Pleasanton", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 12288255.0, "x": -121.899179, "y": 37.701687}, "type": "Feature"}, {"bbox": [-122.024653, 38.0031930000001, -122.024653, 38.0031930000001], "geometry": {"coordinates": [-122.024653, 38.0031930000001], "type": "Point"}, "id": "37", "properties": {"2016": 784048.0, "2017": 731675.0, "2018": 644466.0, "2019": 537947.0, "2020": 141416.0, "2021": 97242.0, "2022": 152426.0, "2023": 166875.0, "2024": 85406.0, "Station": "North Concord/Martinez", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 3341501.0, "x": -122.024653, "y": 38.003193}, "type": "Feature"}, {"bbox": [-121.945154, 38.0189140000001, -121.945154, 38.0189140000001], "geometry": {"coordinates": [-121.945154, 38.0189140000001], "type": "Point"}, "id": "38", "properties": {"2016": 1851295.0, "2017": 1890651.0, "2018": 1433101.0, "2019": 1089440.0, "2020": 375312.0, "2021": 324302.0, "2022": 456986.0, "2023": 513285.0, "2024": 285676.0, "Station": "Pittsburg/Bay Point", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 8220048.0, "x": -121.945154, "y": 38.018914}, "type": "Feature"}, {"bbox": [-122.44396, 37.6642450000001, -122.44396, 37.6642450000001], "geometry": {"coordinates": [-122.44396, 37.6642450000001], "type": "Point"}, "id": "39", "properties": {"2016": 1071306.0, "2017": 1000296.0, "2018": 961062.0, "2019": 941881.0, "2020": 268041.0, "2021": 199974.0, "2022": 336618.0, "2023": 382451.0, "2024": 193857.0, "Station": "South San Francisco", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5355486.0, "x": -122.44396, "y": 37.664245}, "type": "Feature"}, {"bbox": [-122.416287, 37.637761, -122.416287, 37.637761], "geometry": {"coordinates": [-122.416287, 37.637761], "type": "Point"}, "id": "40", "properties": {"2016": 1176933.0, "2017": 1090925.0, "2018": 1062017.0, "2019": 1041499.0, "2020": 299618.0, "2021": 238255.0, "2022": 378141.0, "2023": 416403.0, "2024": 221524.0, "Station": "San Bruno", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5925315.0, "x": -122.416287, "y": 37.637761}, "type": "Feature"}, {"bbox": [-122.392409, 37.6159660000001, -122.392409, 37.6159660000001], "geometry": {"coordinates": [-122.392409, 37.6159660000001], "type": "Point"}, "id": "41", "properties": {"2016": 2146908.0, "2017": 2068258.0, "2018": 1951957.0, "2019": 1886817.0, "2020": 424953.0, "2021": 488150.0, "2022": 987316.0, "2023": 1099257.0, "2024": 521301.0, "Station": "San Francisco Int\u0027l Airport", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11574917.0, "x": -122.392409, "y": 37.615966}, "type": "Feature"}, {"bbox": [-122.386702, 37.600271, -122.386702, 37.600271], "geometry": {"coordinates": [-122.386702, 37.600271], "type": "Point"}, "id": "42", "properties": {"2016": 2009082.0, "2017": 1882529.0, "2018": 1785308.0, "2019": 1710459.0, "2020": 380915.0, "2021": 238659.0, "2022": 486593.0, "2023": 600617.0, "2024": 268507.0, "Station": "Millbrae", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9362669.0, "x": -122.386702, "y": 37.600271}, "type": "Feature"}, {"bbox": [-121.92824, 37.699756, -121.92824, 37.699756], "geometry": {"coordinates": [-121.92824, 37.699756], "type": "Point"}, "id": "43", "properties": {"2016": 1097262.0, "2017": 1060673.0, "2018": 1056257.0, "2019": 1014185.0, "2020": 241810.0, "2021": 158182.0, "2022": 281931.0, "2023": 352723.0, "2024": 179944.0, "Station": "West Dublin/Pleasanton", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5442967.0, "x": -121.92824, "y": 37.699756}, "type": "Feature"}, {"bbox": [-122.212191, 37.713238, -122.212191, 37.713238], "geometry": {"coordinates": [-122.212191, 37.713238], "type": "Point"}, "id": "44", "properties": {"2016": 475497.0, "2017": 460960.0, "2018": 438543.0, "2019": 398214.0, "2020": 79483.0, "2021": 116225.0, "2022": 197313.0, "2023": 195800.0, "2024": 95206.0, "Station": "Oakland Airport", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 2457241.0, "x": -122.212191, "y": 37.713238}, "type": "Feature"}, {"bbox": [-121.939313, 37.502171, -121.939313, 37.502171], "geometry": {"coordinates": [-121.939313, 37.502171], "type": "Point"}, "id": "45", "properties": {"2016": 0.0, "2017": 646531.0, "2018": 1012288.0, "2019": 1234898.0, "2020": 282110.0, "2021": 135854.0, "2022": 273007.0, "2023": 333419.0, "2024": 163558.0, "Station": "Warm Springs/South Fremont", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4081665.0, "x": -121.939313, "y": 37.502171}, "type": "Feature"}, {"bbox": [-121.889259421, 38.016903568, -121.889259421, 38.016903568], "geometry": {"coordinates": [-121.889259421, 38.016903568], "type": "Point"}, "id": "46", "properties": {"2016": null, "2017": null, "2018": 165104.0, "2019": 319904.0, "2020": 127532.0, "2021": 111594.0, "2022": 143566.0, "2023": 148255.0, "2024": 65124.0, "Station": "Pittsburg Center", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 1081079.0, "x": -121.889259421, "y": 38.016903568}, "type": "Feature"}, {"bbox": [-121.779916466, 37.995295013, -121.779916466, 37.995295013], "geometry": {"coordinates": [-121.779916466, 37.995295013], "type": "Point"}, "id": "47", "properties": {"2016": null, "2017": null, "2018": 493108.0, "2019": 827471.0, "2020": 285483.0, "2021": 298639.0, "2022": 453839.0, "2023": 491670.0, "2024": 233500.0, "Station": "Antioch Station", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 3083710.0, "x": -121.779916466, "y": 37.995295013}, "type": "Feature"}], "type": "FeatureCollection"});
-
-        
-    
-    geo_json_f5d268246eb38c4572f3818ba5efe9d2.bindTooltip(
-    function(layer){
-    let div = L.DomUtil.create('div');
-    
-    let handleObject = feature => {
-        if (feature === null) {
-            return '';
-        } else if (typeof(feature)=='object') {
-            return JSON.stringify(feature);
-        } else {
-            return feature;
-        }
-    }
-    let fields = ["Station", "ridership_group", "sum"];
-    let aliases = ["Station", "ridership_group", "sum"];
-    let table = '<table>' +
-        String(
-        fields.map(
-        (v,i)=>
-        `<tr>
-            <th>${aliases[i]}</th>
-            
-            <td>${handleObject(layer.feature.properties[v])}</td>
-        </tr>`).join(''))
-    +'</table>';
-    div.innerHTML=table;
-    
-    return div
-    }
-    ,{
-  "sticky": true,
-  "className": "foliumtooltip",
-});
-                     
-    
-            geo_json_f5d268246eb38c4572f3818ba5efe9d2.addTo(map_77cb40fa029e897bcd0df9d8bcebc2b7);
-        
-    
-            var tile_layer_9cf3328ad936f7a8667a307fee198dc7 = L.tileLayer(
+            var tile_layer_2bc778d7e815b563b5b2527492b87fe6 = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -303,7 +96,827 @@
             );
         
     
-            tile_layer_9cf3328ad936f7a8667a307fee198dc7.addTo(map_77cb40fa029e897bcd0df9d8bcebc2b7);
+            tile_layer_2bc778d7e815b563b5b2527492b87fe6.addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
         
+    
+            var circle_marker_0c886b991c415ea9b2eb298d1844492a = L.circleMarker(
+                [37.936853, -122.353099],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f9bfc0ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.118193588672762, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_0c886b991c415ea9b2eb298d1844492a.bindTooltip(
+                `<div>
+                     Richmond: 7,478,232 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a783940faabdbbe5b7cc742223b0e46 = L.circleMarker(
+                [37.9250860000001, -122.316794],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f5a4a5ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.217800297330067, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_7a783940faabdbbe5b7cc742223b0e46.bindTooltip(
+                `<div>
+                     El Cerrito del Norte: 13,769,050 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f5900e7dbe43f202228bbf00aba00414 = L.circleMarker(
+                [37.902632, -122.298904],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8bdbeff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.193274201082215, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_f5900e7dbe43f202228bbf00aba00414.bindTooltip(
+                `<div>
+                     El Cerrito Plaza: 7,907,766 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e4e04acafa8f920944f572d75268fb6c = L.circleMarker(
+                [37.8739670000001, -122.28344],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f9c1c1ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.042830157136352, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_e4e04acafa8f920944f572d75268fb6c.bindTooltip(
+                `<div>
+                     North Berkeley: 7,047,080 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d1e3782e118540a979291016573ee7b = L.circleMarker(
+                [37.870104, -122.268133],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1878aff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3696857195757755, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_6d1e3782e118540a979291016573ee7b.bindTooltip(
+                `<div>
+                     Downtown Berkeley: 20,358,953 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a30d4239a4cb999e814ff8cdb19e1285 = L.circleMarker(
+                [37.8528030000001, -122.270062],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8bcbdff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.237959273550464, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_a30d4239a4cb999e814ff8cdb19e1285.bindTooltip(
+                `<div>
+                     Ashby: 8,163,408 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99cdb0a77f68b1cc69cd19bd2d2bb96e = L.circleMarker(
+                [37.829065, -122.26704],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f5a1a3ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.317778257073526, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_99cdb0a77f68b1cc69cd19bd2d2bb96e.bindTooltip(
+                `<div>
+                     MacArthur: 14,341,021 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d926d2e5e9ff364ec8d23ba18ad188b3 = L.circleMarker(
+                [37.80835, -122.268602],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f28c8eff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.184975114436796, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_d926d2e5e9ff364ec8d23ba18ad188b3.bindTooltip(
+                `<div>
+                     19th St. Oakland: 19,302,229 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7597523da75846c66715323fb5f248a9 = L.circleMarker(
+                [37.803768, -122.27145],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f18789ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3845143214399895, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_7597523da75846c66715323fb5f248a9.bindTooltip(
+                `<div>
+                     12th St. Oakland City Center: 20,443,787 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6808b5097fea7fe938c4badb88fb106b = L.circleMarker(
+                [37.797027, -122.26518],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6adafff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.825070281266797, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_6808b5097fea7fe938c4badb88fb106b.bindTooltip(
+                `<div>
+                     Lake Merritt: 11,522,253 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c241ea86c0f293cef0fa278d8cb6222 = L.circleMarker(
+                [37.7748360000001, -122.224175],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f5a2a4ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.276561826604869, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_5c241ea86c0f293cef0fa278d8cb6222.bindTooltip(
+                `<div>
+                     Fruitvale: 14,105,223 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2420312d796710d050edc54d68e06070 = L.circleMarker(
+                [37.7536610000001, -122.196869],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6adafff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.830079046460223, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_2420312d796710d050edc54d68e06070.bindTooltip(
+                `<div>
+                     Coliseum/Oakland Airport: 11,550,908 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9e7716c27ed2f494f191a47c23d0886 = L.circleMarker(
+                [37.7219470000001, -122.160844],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f7b2b3ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.652140718363787, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_e9e7716c27ed2f494f191a47c23d0886.bindTooltip(
+                `<div>
+                     San Leandro: 10,532,928 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_681ffa675b0212155af396e2648cb1e3 = L.circleMarker(
+                [37.696924, -122.126514],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8b7b8ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.453882762411642, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_681ffa675b0212155af396e2648cb1e3.bindTooltip(
+                `<div>
+                     Bay Fair: 9,398,700 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8be529901da958017b0ae65a088fe7ff = L.circleMarker(
+                [37.669723, -122.087018],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f9bdbeff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.179379007214262, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_8be529901da958017b0ae65a088fe7ff.bindTooltip(
+                `<div>
+                     Hayward: 7,828,272 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a7e3b92359dd196403e968a14bb4e9c = L.circleMarker(
+                [37.634375, -122.057189],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facacbff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.659789405501697, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_1a7e3b92359dd196403e968a14bb4e9c.bindTooltip(
+                `<div>
+                     South Hayward: 4,855,715 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eaa519018e758f752b005b4f150475aa = L.circleMarker(
+                [37.59063, -122.017388],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f9c0c1ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.069025710685384, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_eaa519018e758f752b005b4f150475aa.bindTooltip(
+                `<div>
+                     Union City: 7,196,944 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0f7efd79d7bdcc77cb4ca0416afbb10 = L.circleMarker(
+                [37.557465, -121.976608],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f7b3b4ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.605666089516187, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_a0f7efd79d7bdcc77cb4ca0416afbb10.bindTooltip(
+                `<div>
+                     Fremont: 10,267,048 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f0f80a259aa5e3d05aa5c1fd38b0744 = L.circleMarker(
+                [37.973737, -122.029095],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8b7b8ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.436132628478228, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_6f0f80a259aa5e3d05aa5c1fd38b0744.bindTooltip(
+                `<div>
+                     Concord: 9,297,152 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25aa1ff338249dac3d65d4205e614a5a = L.circleMarker(
+                [37.9284680000001, -122.056012],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f7b1b2ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.680747051516649, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_25aa1ff338249dac3d65d4205e614a5a.bindTooltip(
+                `<div>
+                     Pleasant Hill/Contra Costa Centre: 10,696,584 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d8f70160c2f6282c1dba3feba32f042 = L.circleMarker(
+                [37.905522, -122.067527],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f7b2b3ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.660963871065533, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_1d8f70160c2f6282c1dba3feba32f042.bindTooltip(
+                `<div>
+                     Walnut Creek: 10,583,405 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df2ed5c3dda9ce83cc2546d993867f99 = L.circleMarker(
+                [37.893176, -122.12463],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fac7c8ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.77699573459639, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_df2ed5c3dda9ce83cc2546d993867f99.bindTooltip(
+                `<div>
+                     Lafayette: 5,526,249 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_386d40bcccce1ccb47bb7bfb47af5d35 = L.circleMarker(
+                [37.878361, -122.183791],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facbccff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.610944025220894, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_386d40bcccce1ccb47bb7bfb47af5d35.bindTooltip(
+                `<div>
+                     Orinda: 4,576,272 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef4db46d2401813bbf11afc245f79a48 = L.circleMarker(
+                [37.844702, -122.251371],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8b8b9ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.413363241621093, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_ef4db46d2401813bbf11afc245f79a48.bindTooltip(
+                `<div>
+                     Rockridge: 9,166,889 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba14ff3ab754cd76e562d606c95d09c8 = L.circleMarker(
+                [37.804872, -122.29514],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6aaacff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.951661730611548, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_ba14ff3ab754cd76e562d606c95d09c8.bindTooltip(
+                `<div>
+                     West Oakland: 12,246,479 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b138395061e0caf9a98f9e0aebfcdff8 = L.circleMarker(
+                [37.792874, -122.39702],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7f0000ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_b138395061e0caf9a98f9e0aebfcdff8.bindTooltip(
+                `<div>
+                     Embarcadero: 69,732,730 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5201cd87b1f20f3d6ede68c1d9256f18 = L.circleMarker(
+                [37.789405, -122.401066],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#930d0eff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.877327626104725, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_5201cd87b1f20f3d6ede68c1d9256f18.bindTooltip(
+                `<div>
+                     Montgomery St.: 63,309,954 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e6430d4d7a4e5c24221b562f9755571 = L.circleMarker(
+                [37.7844710000001, -122.407974],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c42e31ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.049967858748218, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_1e6430d4d7a4e5c24221b562f9755571.bindTooltip(
+                `<div>
+                     Powell St.: 47,134,711 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84f13734812317b8a2a7c1f89d0a7824 = L.circleMarker(
+                [37.779732, -122.414123],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e54549ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.167104764894875, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_84f13734812317b8a2a7c1f89d0a7824.bindTooltip(
+                `<div>
+                     Civic Center/UN Plaza: 36,362,906 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_63374ae36ed5186acd2fa1efc150704a = L.circleMarker(
+                [37.7650620000001, -122.419694],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f08284ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5885704190857695, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_63374ae36ed5186acd2fa1efc150704a.bindTooltip(
+                `<div>
+                     16th St. Mission: 21,611,186 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a803004f3a414a00c9fa7f429f74b6e = L.circleMarker(
+                [37.7524700000001, -122.418143],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f18587ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.463105351974711, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_0a803004f3a414a00c9fa7f429f74b6e.bindTooltip(
+                `<div>
+                     24th St. Mission: 20,893,404 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_acf4c22eac36d6f2cb3654f7ae9257c6 = L.circleMarker(
+                [37.733064, -122.433817],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6adaeff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.860041617935743, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_acf4c22eac36d6f2cb3654f7ae9257c6.bindTooltip(
+                `<div>
+                     Glen Park: 11,722,323 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e338e2ea49c35a5f3b16d10db832ccdd = L.circleMarker(
+                [37.721585, -122.447506],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f4999bff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.660763395187685, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_e338e2ea49c35a5f3b16d10db832ccdd.bindTooltip(
+                `<div>
+                     Balboa Park: 16,303,229 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_458304de34a7853b5880c590e4fd0a93 = L.circleMarker(
+                [37.7061210000001, -122.469081],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f49d9fff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.480824532537462, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_458304de34a7853b5880c590e4fd0a93.bindTooltip(
+                `<div>
+                     Daly City: 15,273,804 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55c59158b3fa4485cc9a7dd8d41180f1 = L.circleMarker(
+                [37.684638, -122.466233],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f9c3c4ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.950725511320915, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_55c59158b3fa4485cc9a7dd8d41180f1.bindTooltip(
+                `<div>
+                     Colma: 6,520,152 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_57abd4608db6b62d2dd8ed500082e206 = L.circleMarker(
+                [37.690746, -122.075602],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#faccccff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599464330435404, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_57abd4608db6b62d2dd8ed500082e206.bindTooltip(
+                `<div>
+                     Castro Valley: 4,510,597 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f31ea7629370ea6f4e0c37d450698a79 = L.circleMarker(
+                [37.701687, -121.899179],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6aaabff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.958963987625003, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_f31ea7629370ea6f4e0c37d450698a79.bindTooltip(
+                `<div>
+                     Dublin/Pleasanton: 12,288,255 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbc721141e2888bbae6602b5aadcefe3 = L.circleMarker(
+                [38.0031930000001, -122.024653],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbd1d1ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.395111604817778, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_cbc721141e2888bbae6602b5aadcefe3.bindTooltip(
+                `<div>
+                     North Concord/Martinez: 3,341,501 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9fc26359b2b626b6bbcf111897c8ada = L.circleMarker(
+                [38.0189140000001, -121.945154],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8bcbcff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.247859690949021, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_f9fc26359b2b626b6bbcf111897c8ada.bindTooltip(
+                `<div>
+                     Pittsburg/Bay Point: 8,220,048 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_152f8c5e8f3da21b654a2ab6be654108 = L.circleMarker(
+                [37.6642450000001, -122.44396],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fac8c8ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.747147129790076, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_152f8c5e8f3da21b654a2ab6be654108.bindTooltip(
+                `<div>
+                     South San Francisco: 5,355,486 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c3f3749984fe7b1fdb5dd17f2aca3c8 = L.circleMarker(
+                [37.637761, -122.416287],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fac6c6ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.846750677562, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_7c3f3749984fe7b1fdb5dd17f2aca3c8.bindTooltip(
+                `<div>
+                     San Bruno: 5,925,315 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ca63919320423469383847805424d29 = L.circleMarker(
+                [37.6159660000001, -122.392409],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6adaeff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.834275711737799, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_1ca63919320423469383847805424d29.bindTooltip(
+                `<div>
+                     San Francisco Int'l Airport: 11,574,917 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8e7e04297d1af91928727994f2ecdb1 = L.circleMarker(
+                [37.600271, -122.386702],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8b7b8ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4475847055739415, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_d8e7e04297d1af91928727994f2ecdb1.bindTooltip(
+                `<div>
+                     Millbrae: 9,362,669 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36ba80ed74541960a9d29162801ab00d = L.circleMarker(
+                [37.699756, -121.92824],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fac8c8ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.762438415355808, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_36ba80ed74541960a9d29162801ab00d.bindTooltip(
+                `<div>
+                     West Dublin/Pleasanton: 5,442,967 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd635db58e4e4ddfffaf57cc11256206 = L.circleMarker(
+                [37.713238, -122.212191],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fcd4d5ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.240546931638979, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_dd635db58e4e4ddfffaf57cc11256206.bindTooltip(
+                `<div>
+                     Oakland Airport: 2,457,241 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5323ead85fde7e4c95d27a13d64125c9 = L.circleMarker(
+                [37.502171, -121.939313],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbcdceff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.524488944919912, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_5323ead85fde7e4c95d27a13d64125c9.bindTooltip(
+                `<div>
+                     Warm Springs/South Fremont: 4,081,665 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f248b3bd5aa26317a6f1df9b8992760 = L.circleMarker(
+                [38.016903568, -121.889259421],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fcdadaff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_2f248b3bd5aa26317a6f1df9b8992760.bindTooltip(
+                `<div>
+                     Pittsburg Center: 1,081,079 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5642e7751a5caa4cf53662e1dc4476ab = L.circleMarker(
+                [37.995295013, -121.779916466],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbd2d2ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.350050896809459, "stroke": true, "weight": 1}
+            ).addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+        
+    
+            circle_marker_5642e7751a5caa4cf53662e1dc4476ab.bindTooltip(
+                `<div>
+                     Antioch Station: 3,083,710 exits
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+    var color_map_2f2531bbe777984bb25cd70477dab20a = {};
+
+    
+    color_map_2f2531bbe777984bb25cd70477dab20a.color = d3.scale.threshold()
+              .domain([1081079.0, 1218657.4589178357, 1356235.9178356715, 1493814.376753507, 1631392.8356713427, 1768971.2945891784, 1906549.753507014, 2044128.2124248496, 2181706.6713426854, 2319285.130260521, 2456863.589178357, 2594442.048096192, 2732020.507014028, 2869598.9659318635, 3007177.4248496993, 3144755.883767535, 3282334.3426853707, 3419912.8016032064, 3557491.260521042, 3695069.719438878, 3832648.1783567136, 3970226.637274549, 4107805.0961923846, 4245383.55511022, 4382962.014028056, 4520540.472945891, 4658118.931863727, 4795697.390781563, 4933275.8496993985, 5070854.308617234, 5208432.76753507, 5346011.226452906, 5483589.685370741, 5621168.144288577, 5758746.603206413, 5896325.062124249, 6033903.521042084, 6171481.97995992, 6309060.438877756, 6446638.8977955915, 6584217.356713427, 6721795.815631263, 6859374.274549098, 6996952.7334669335, 7134531.192384769, 7272109.651302605, 7409688.110220441, 7547266.569138276, 7684845.028056112, 7822423.486973948, 7960001.945891784, 8097580.404809619, 8235158.863727455, 8372737.322645291, 8510315.781563126, 8647894.240480963, 8785472.699398797, 8923051.158316635, 9060629.617234468, 9198208.076152304, 9335786.53507014, 9473364.993987976, 9610943.452905811, 9748521.911823647, 9886100.370741483, 10023678.829659319, 10161257.288577154, 10298835.74749499, 10436414.206412826, 10573992.665330661, 10711571.124248497, 10849149.583166333, 10986728.042084169, 11124306.501002004, 11261884.95991984, 11399463.418837676, 11537041.877755512, 11674620.336673347, 11812198.795591183, 11949777.254509019, 12087355.713426854, 12224934.17234469, 12362512.631262526, 12500091.090180362, 12637669.549098196, 12775248.008016031, 12912826.466933867, 13050404.925851703, 13187983.384769538, 13325561.843687374, 13463140.30260521, 13600718.761523046, 13738297.220440881, 13875875.679358717, 14013454.138276553, 14151032.597194389, 14288611.056112224, 14426189.51503006, 14563767.973947896, 14701346.432865731, 14838924.891783567, 14976503.350701403, 15114081.809619239, 15251660.268537074, 15389238.72745491, 15526817.186372746, 15664395.645290582, 15801974.104208417, 15939552.563126253, 16077131.022044089, 16214709.480961924, 16352287.93987976, 16489866.398797596, 16627444.857715432, 16765023.316633267, 16902601.775551103, 17040180.234468937, 17177758.69338677, 17315337.15230461, 17452915.611222446, 17590494.07014028, 17728072.529058114, 17865650.98797595, 18003229.44689379, 18140807.905811623, 18278386.36472946, 18415964.823647294, 18553543.28256513, 18691121.741482966, 18828700.200400803, 18966278.659318637, 19103857.118236475, 19241435.57715431, 19379014.036072146, 19516592.49498998, 19654170.953907814, 19791749.41282565, 19929327.871743485, 20066906.330661323, 20204484.789579157, 20342063.248496994, 20479641.70741483, 20617220.166332666, 20754798.6252505, 20892377.084168337, 21029955.54308617, 21167534.00200401, 21305112.460921843, 21442690.91983968, 21580269.378757514, 21717847.83767535, 21855426.296593186, 21993004.755511023, 22130583.214428857, 22268161.673346695, 22405740.13226453, 22543318.591182366, 22680897.0501002, 22818475.509018037, 22956053.96793587, 23093632.42685371, 23231210.885771543, 23368789.34468938, 23506367.803607214, 23643946.26252505, 23781524.721442886, 23919103.180360723, 24056681.639278557, 24194260.09819639, 24331838.55711423, 24469417.016032062, 24606995.4749499, 24744573.933867734, 24882152.39278557, 25019730.851703405, 25157309.310621243, 25294887.769539077, 25432466.228456914, 25570044.68737475, 25707623.146292586, 25845201.60521042, 25982780.064128257, 26120358.52304609, 26257936.98196393, 26395515.440881763, 26533093.8997996, 26670672.358717434, 26808250.81763527, 26945829.276553106, 27083407.735470943, 27220986.194388777, 27358564.653306615, 27496143.11222445, 27633721.571142286, 27771300.03006012, 27908878.488977958, 28046456.94789579, 28184035.40681363, 28321613.865731463, 28459192.3246493, 28596770.783567134, 28734349.24248497, 28871927.701402806, 29009506.16032064, 29147084.619238477, 29284663.07815631, 29422241.53707415, 29559819.995991983, 29697398.45490982, 29834976.913827654, 29972555.37274549, 30110133.831663325, 30247712.290581163, 30385290.749498997, 30522869.208416834, 30660447.66733467, 30798026.126252506, 30935604.58517034, 31073183.044088177, 31210761.50300601, 31348339.96192385, 31485918.420841683, 31623496.87975952, 31761075.338677354, 31898653.79759519, 32036232.256513026, 32173810.715430863, 32311389.174348697, 32448967.633266535, 32586546.09218437, 32724124.551102206, 32861703.01002004, 32999281.468937878, 33136859.92785571, 33274438.386773545, 33412016.845691383, 33549595.304609217, 33687173.76352705, 33824752.22244489, 33962330.681362726, 34099909.14028056, 34237487.5991984, 34375066.05811623, 34512644.51703407, 34650222.9759519, 34787801.43486974, 34925379.89378758, 35062958.35270541, 35200536.811623245, 35338115.27054108, 35475693.72945892, 35613272.188376755, 35750850.64729459, 35888429.10621242, 36026007.56513026, 36163586.0240481, 36301164.48296593, 36438742.941883765, 36576321.40080161, 36713899.85971944, 36851478.318637274, 36989056.77755511, 37126635.23647295, 37264213.69539078, 37401792.15430862, 37539370.61322645, 37676949.07214429, 37814527.531062126, 37952105.98997996, 38089684.448897794, 38227262.90781563, 38364841.36673347, 38502419.8256513, 38639998.28456914, 38777576.74348697, 38915155.20240481, 39052733.661322646, 39190312.12024048, 39327890.57915831, 39465469.038076155, 39603047.49699399, 39740625.95591182, 39878204.41482966, 40015782.8737475, 40153361.33266533, 40290939.791583166, 40428518.250501, 40566096.70941884, 40703675.168336675, 40841253.62725451, 40978832.08617234, 41116410.54509018, 41253989.00400802, 41391567.46292585, 41529145.921843685, 41666724.38076153, 41804302.83967936, 41941881.298597194, 42079459.75751503, 42217038.21643287, 42354616.6753507, 42492195.13426854, 42629773.59318637, 42767352.052104205, 42904930.511022046, 43042508.96993988, 43180087.428857714, 43317665.88777555, 43455244.34669339, 43592822.80561122, 43730401.26452906, 43867979.72344689, 44005558.18236473, 44143136.641282566, 44280715.1002004, 44418293.55911823, 44555872.018036075, 44693450.47695391, 44831028.93587174, 44968607.39478958, 45106185.85370742, 45243764.31262525, 45381342.771543086, 45518921.23046092, 45656499.68937876, 45794078.148296595, 45931656.60721443, 46069235.06613226, 46206813.5250501, 46344391.98396794, 46481970.44288577, 46619548.901803605, 46757127.36072145, 46894705.81963928, 47032284.278557114, 47169862.73747495, 47307441.19639278, 47445019.65531062, 47582598.11422846, 47720176.57314629, 47857755.032064125, 47995333.490981966, 48132911.9498998, 48270490.408817634, 48408068.86773547, 48545647.32665331, 48683225.78557114, 48820804.24448898, 48958382.70340681, 49095961.16232465, 49233539.621242486, 49371118.08016032, 49508696.53907815, 49646274.997995995, 49783853.45691383, 49921431.91583166, 50059010.3747495, 50196588.83366734, 50334167.29258517, 50471745.751503006, 50609324.21042084, 50746902.66933868, 50884481.128256515, 51022059.58717435, 51159638.04609218, 51297216.50501002, 51434794.96392786, 51572373.42284569, 51709951.881763525, 51847530.34068136, 51985108.7995992, 52122687.258517034, 52260265.71743487, 52397844.1763527, 52535422.63527054, 52673001.09418838, 52810579.55310621, 52948158.012024045, 53085736.47094189, 53223314.92985972, 53360893.388777554, 53498471.84769539, 53636050.30661323, 53773628.76553106, 53911207.2244489, 54048785.68336673, 54186364.14228457, 54323942.601202406, 54461521.06012024, 54599099.51903807, 54736677.977955915, 54874256.43687375, 55011834.89579158, 55149413.35470942, 55286991.81362726, 55424570.27254509, 55562148.731462926, 55699727.19038076, 55837305.6492986, 55974884.108216435, 56112462.56713427, 56250041.0260521, 56387619.48496994, 56525197.94388778, 56662776.40280561, 56800354.861723445, 56937933.32064128, 57075511.77955912, 57213090.238476954, 57350668.69739479, 57488247.15631262, 57625825.61523046, 57763404.0741483, 57900982.53306613, 58038560.991983965, 58176139.45090181, 58313717.90981964, 58451296.368737474, 58588874.82765531, 58726453.28657315, 58864031.74549098, 59001610.20440882, 59139188.66332665, 59276767.12224449, 59414345.581162326, 59551924.04008016, 59689502.498997994, 59827080.957915835, 59964659.41683367, 60102237.8757515, 60239816.33466934, 60377394.79358718, 60514973.25250501, 60652551.711422846, 60790130.17034068, 60927708.62925851, 61065287.088176355, 61202865.54709419, 61340444.00601202, 61478022.46492986, 61615600.9238477, 61753179.38276553, 61890757.841683365, 62028336.3006012, 62165914.75951904, 62303493.218436874, 62441071.67735471, 62578650.13627254, 62716228.59519038, 62853807.05410822, 62991385.51302605, 63128963.971943885, 63266542.43086173, 63404120.88977956, 63541699.348697394, 63679277.80761523, 63816856.26653307, 63954434.7254509, 64092013.18436874, 64229591.64328657, 64367170.10220441, 64504748.561122246, 64642327.02004008, 64779905.478957914, 64917483.937875755, 65055062.39679359, 65192640.85571142, 65330219.31462926, 65467797.77354709, 65605376.23246493, 65742954.691382766, 65880533.1503006, 66018111.60921843, 66155690.068136275, 66293268.52705411, 66430846.98597194, 66568425.44488978, 66706003.90380762, 66843582.36272545, 66981160.821643285, 67118739.28056112, 67256317.73947896, 67393896.1983968, 67531474.65731463, 67669053.11623245, 67806631.57515031, 67944210.03406814, 68081788.49298596, 68219366.9519038, 68356945.41082165, 68494523.86973947, 68632102.32865731, 68769680.78757516, 68907259.24649298, 69044837.70541082, 69182416.16432866, 69319994.62324649, 69457573.08216433, 69595151.54108216, 69732730.0])
+              .range(['#fcdadaff', '#fcdadaff', '#fcd9d9ff', '#fcd9d9ff', '#fcd8d8ff', '#fcd7d7ff', '#fcd7d7ff', '#fcd6d6ff', '#fcd6d6ff', '#fcd5d5ff', '#fcd4d5ff', '#fcd4d4ff', '#fcd3d3ff', '#fbd3d3ff', '#fbd2d2ff', '#fbd1d2ff', '#fbd1d1ff', '#fbd0d1ff', '#fbd0d0ff', '#fbcfcfff', '#fbcfcfff', '#fbceceff', '#fbcdceff', '#fbcdcdff', '#fbcccdff', '#faccccff', '#facbcbff', '#facacbff', '#facacaff', '#fac9caff', '#fac9c9ff', '#fac8c9ff', '#fac7c8ff', '#fac7c7ff', '#fac6c7ff', '#fac6c6ff', '#fac5c6ff', '#fac4c5ff', '#f9c4c4ff', '#f9c3c4ff', '#f9c3c3ff', '#f9c2c3ff', '#f9c2c2ff', '#f9c1c2ff', '#f9c0c1ff', '#f9c0c0ff', '#f9bfc0ff', '#f9bfbfff', '#f9bebfff', '#f9bdbeff', '#f8bdbeff', '#f8bcbdff', '#f8bcbcff', '#f8bbbcff', '#f8babbff', '#f8babbff', '#f8b9baff', '#f8b9baff', '#f8b8b9ff', '#f8b7b8ff', '#f8b7b8ff', '#f8b6b7ff', '#f7b6b7ff', '#f7b5b6ff', '#f7b4b6ff', '#f7b4b5ff', '#f7b3b4ff', '#f7b3b4ff', '#f7b2b3ff', '#f7b2b3ff', '#f7b1b2ff', '#f7b0b2ff', '#f7b0b1ff', '#f7afb0ff', '#f7afb0ff', '#f6aeafff', '#f6adafff', '#f6adaeff', '#f6acadff', '#f6acadff', '#f6abacff', '#f6aaacff', '#f6aaabff', '#f6a9abff', '#f6a9aaff', '#f6a8a9ff', '#f6a7a9ff', '#f5a7a8ff', '#f5a6a8ff', '#f5a6a7ff', '#f5a5a7ff', '#f5a5a6ff', '#f5a4a5ff', '#f5a3a5ff', '#f5a3a4ff', '#f5a2a4ff', '#f5a2a3ff', '#f5a1a3ff', '#f5a0a2ff', '#f5a0a1ff', '#f49fa1ff', '#f49fa0ff', '#f49ea0ff', '#f49d9fff', '#f49d9fff', '#f49c9eff', '#f49c9dff', '#f49b9dff', '#f49a9cff', '#f49a9cff', '#f4999bff', '#f4999aff', '#f3989aff', '#f39899ff', '#f39799ff', '#f39698ff', '#f39698ff', '#f39597ff', '#f39596ff', '#f39496ff', '#f39395ff', '#f39395ff', '#f39294ff', '#f39294ff', '#f39193ff', '#f29092ff', '#f29092ff', '#f28f91ff', '#f28f91ff', '#f28e90ff', '#f28d90ff', '#f28d8fff', '#f28c8eff', '#f28c8eff', '#f28b8dff', '#f28b8dff', '#f28a8cff', '#f1898cff', '#f1898bff', '#f1888aff', '#f1888aff', '#f18789ff', '#f18689ff', '#f18688ff', '#f18587ff', '#f18587ff', '#f18486ff', '#f18386ff', '#f18385ff', '#f08285ff', '#f08284ff', '#f08183ff', '#f08083ff', '#f08082ff', '#f07f82ff', '#f07f81ff', '#f07e81ff', '#f07d80ff', '#f07d7fff', '#f07c7fff', '#f07c7eff', '#f07b7eff', '#ef7b7dff', '#ef7a7dff', '#ef797cff', '#ef797bff', '#ef787bff', '#ef787aff', '#ef777aff', '#ef7679ff', '#ef7679ff', '#ef7578ff', '#ef7577ff', '#ef7477ff', '#ee7376ff', '#ee7376ff', '#ee7275ff', '#ee7275ff', '#ee7174ff', '#ee7073ff', '#ee7073ff', '#ee6f72ff', '#ee6f72ff', '#ee6e71ff', '#ee6e70ff', '#ee6d70ff', '#ee6c6fff', '#ed6c6fff', '#ed6b6eff', '#ed6b6eff', '#ed6a6dff', '#ed696cff', '#ed696cff', '#ed686bff', '#ed686bff', '#ed676aff', '#ed666aff', '#ed6669ff', '#ed6568ff', '#ec6568ff', '#ec6467ff', '#ec6367ff', '#ec6366ff', '#ec6266ff', '#ec6265ff', '#ec6164ff', '#ec6164ff', '#ec6063ff', '#ec5f63ff', '#ec5f62ff', '#ec5e62ff', '#ec5e61ff', '#eb5d60ff', '#eb5c60ff', '#eb5c5fff', '#eb5b5fff', '#eb5b5eff', '#eb5a5dff', '#eb595dff', '#eb595cff', '#eb585cff', '#eb585bff', '#eb575bff', '#eb565aff', '#ea5659ff', '#ea5559ff', '#ea5558ff', '#ea5458ff', '#ea5357ff', '#ea5357ff', '#ea5256ff', '#ea5255ff', '#ea5155ff', '#ea5154ff', '#ea5054ff', '#ea4f53ff', '#e94f53ff', '#e94e52ff', '#e94e51ff', '#e94d51ff', '#e94c50ff', '#e94c50ff', '#e94b4fff', '#e94b4fff', '#e94a4eff', '#e9494dff', '#e9494dff', '#e9484cff', '#e9484cff', '#e8474bff', '#e8474bff', '#e8464aff', '#e7464aff', '#e7464aff', '#e74549ff', '#e64549ff', '#e64549ff', '#e54549ff', '#e54448ff', '#e44448ff', '#e44448ff', '#e44347ff', '#e34347ff', '#e34347ff', '#e24346ff', '#e24246ff', '#e14246ff', '#e14246ff', '#e14145ff', '#e04145ff', '#e04145ff', '#df4144ff', '#df4044ff', '#de4044ff', '#de4043ff', '#de3f43ff', '#dd3f43ff', '#dd3f42ff', '#dc3f42ff', '#dc3e42ff', '#dc3e42ff', '#db3e41ff', '#db3d41ff', '#da3d41ff', '#da3d40ff', '#d93d40ff', '#d93c40ff', '#d93c3fff', '#d83c3fff', '#d83b3fff', '#d73b3fff', '#d73b3eff', '#d63b3eff', '#d63a3eff', '#d63a3dff', '#d53a3dff', '#d5393dff', '#d4393cff', '#d4393cff', '#d3393cff', '#d3383cff', '#d3383bff', '#d2383bff', '#d2373bff', '#d1373aff', '#d1373aff', '#d1373aff', '#d03639ff', '#d03639ff', '#cf3639ff', '#cf3539ff', '#ce3538ff', '#ce3538ff', '#ce3538ff', '#cd3437ff', '#cd3437ff', '#cc3437ff', '#cc3336ff', '#cb3336ff', '#cb3336ff', '#cb3336ff', '#ca3235ff', '#ca3235ff', '#c93235ff', '#c93134ff', '#c93134ff', '#c83134ff', '#c83133ff', '#c73033ff', '#c73033ff', '#c63033ff', '#c62f32ff', '#c62f32ff', '#c52f32ff', '#c52f31ff', '#c42e31ff', '#c42e31ff', '#c32e30ff', '#c32d30ff', '#c32d30ff', '#c22d2fff', '#c22d2fff', '#c12c2fff', '#c12c2fff', '#c02c2eff', '#c02b2eff', '#c02b2eff', '#bf2b2dff', '#bf2b2dff', '#be2a2dff', '#be2a2cff', '#be2a2cff', '#bd292cff', '#bd292cff', '#bc292bff', '#bc292bff', '#bb282bff', '#bb282aff', '#bb282aff', '#ba272aff', '#ba2729ff', '#b92729ff', '#b92729ff', '#b82629ff', '#b82628ff', '#b82628ff', '#b72528ff', '#b72527ff', '#b62527ff', '#b62527ff', '#b52426ff', '#b52426ff', '#b52426ff', '#b42326ff', '#b42325ff', '#b32325ff', '#b32325ff', '#b32224ff', '#b22224ff', '#b22224ff', '#b12123ff', '#b12123ff', '#b02123ff', '#b02123ff', '#b02022ff', '#af2022ff', '#af2022ff', '#ae1f21ff', '#ae1f21ff', '#ad1f21ff', '#ad1f20ff', '#ad1e20ff', '#ac1e20ff', '#ac1e1fff', '#ab1d1fff', '#ab1d1fff', '#ab1d1fff', '#aa1d1eff', '#aa1c1eff', '#a91c1eff', '#a91c1dff', '#a81b1dff', '#a81b1dff', '#a81b1cff', '#a71b1cff', '#a71a1cff', '#a61a1cff', '#a61a1bff', '#a5191bff', '#a5191bff', '#a5191aff', '#a4191aff', '#a4181aff', '#a31819ff', '#a31819ff', '#a21719ff', '#a21719ff', '#a21718ff', '#a11718ff', '#a11618ff', '#a01617ff', '#a01617ff', '#a01517ff', '#9f1516ff', '#9f1516ff', '#9e1516ff', '#9e1416ff', '#9d1415ff', '#9d1415ff', '#9d1315ff', '#9c1314ff', '#9c1314ff', '#9b1314ff', '#9b1213ff', '#9a1213ff', '#9a1213ff', '#9a1113ff', '#991112ff', '#991112ff', '#981112ff', '#981011ff', '#981011ff', '#971011ff', '#970f10ff', '#960f10ff', '#960f10ff', '#950f0fff', '#950e0fff', '#950e0fff', '#940e0fff', '#940d0eff', '#930d0eff', '#930d0eff', '#920d0dff', '#920c0dff', '#920c0dff', '#910c0cff', '#910b0cff', '#900b0cff', '#900b0cff', '#8f0b0bff', '#8f0a0bff', '#8f0a0bff', '#8e0a0aff', '#8e090aff', '#8d090aff', '#8d0909ff', '#8d0909ff', '#8c0809ff', '#8c0809ff', '#8b0808ff', '#8b0708ff', '#8a0708ff', '#8a0707ff', '#8a0707ff', '#890607ff', '#890606ff', '#880606ff', '#880506ff', '#870506ff', '#870505ff', '#870505ff', '#860405ff', '#860404ff', '#850404ff', '#850304ff', '#840303ff', '#840303ff', '#840303ff', '#830203ff', '#830202ff', '#820202ff', '#820102ff', '#820101ff', '#810101ff', '#810101ff', '#800000ff', '#800000ff', '#7f0000ff', '#7f0000ff']);
+    
+
+    color_map_2f2531bbe777984bb25cd70477dab20a.x = d3.scale.linear()
+              .domain([1081079.0, 69732730.0])
+              .range([0, 450 - 50]);
+
+    color_map_2f2531bbe777984bb25cd70477dab20a.legend = L.control({position: 'topright'});
+    color_map_2f2531bbe777984bb25cd70477dab20a.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_2f2531bbe777984bb25cd70477dab20a.legend.addTo(map_ba5ae3bc50792adf8b5c7d1443b3ff67);
+
+    color_map_2f2531bbe777984bb25cd70477dab20a.xAxis = d3.svg.axis()
+        .scale(color_map_2f2531bbe777984bb25cd70477dab20a.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([1081079.0, 35406904.5, 69732730.0]);
+
+    color_map_2f2531bbe777984bb25cd70477dab20a.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_2f2531bbe777984bb25cd70477dab20a.g = color_map_2f2531bbe777984bb25cd70477dab20a.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_2f2531bbe777984bb25cd70477dab20a.g.selectAll("rect")
+        .data(color_map_2f2531bbe777984bb25cd70477dab20a.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_2f2531bbe777984bb25cd70477dab20a.x(color_map_2f2531bbe777984bb25cd70477dab20a.color.domain()[i - 1]) : color_map_2f2531bbe777984bb25cd70477dab20a.x.range()[0],
+            x1: i < color_map_2f2531bbe777984bb25cd70477dab20a.color.domain().length ? color_map_2f2531bbe777984bb25cd70477dab20a.x(color_map_2f2531bbe777984bb25cd70477dab20a.color.domain()[i]) : color_map_2f2531bbe777984bb25cd70477dab20a.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_2f2531bbe777984bb25cd70477dab20a.g.call(color_map_2f2531bbe777984bb25cd70477dab20a.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Total station exits, 2016\u20132024");
 </script>
 </html>
