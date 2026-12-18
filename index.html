@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9f3da562120bd588e16cbc60f3e65891 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/iso8601-js-period@0.2.1/iso8601.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-timedimension@1.1.1/dist/leaflet.timedimension.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/styles/default.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-timedimension@1.1.1/dist/leaflet.timedimension.control.css"/>
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed;
+    top: 10px;
+    left: 50px;
+    z-index: 9999;
+    background: white;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;">
+    Cumulative Affordable Housing Supply Near BART
+    (2016–2023)
+</div>
+    
+<div style="
+    position: fixed;
+    bottom: 40px;
+    right: 20px;
+    z-index: 9999;
+    background: white;
+    padding: 15px;
+    border: 1px solid gray;
+    border-radius: 5px;">
+
+    <b>Legend</b><br><br>
+
+    <span style="color:#457b9d;">●</span>
+    BART Station<br><br>
+
+    <span style="color:#e63946;">●</span>
+    Affordable Housing Project<br><br>
+
+    Circle area represents<br>
+    affordable housing units.
+
+</div>
+    
+            <div class="folium-map" id="map_9f3da562120bd588e16cbc60f3e65891" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9f3da562120bd588e16cbc60f3e65891 = L.map(
+                "map_9f3da562120bd588e16cbc60f3e65891",
+                {
+                    center: [37.75, -122.25],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3eec6966f91858e9775f068d46165cf1 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3eec6966f91858e9775f068d46165cf1.addTo(map_9f3da562120bd588e16cbc60f3e65891);
+        
+    
+            var feature_group_6e682fa61ab96c10639cb5e0f0fa2890 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_ba0ecafaed0f9b3ed92625575748cec9 = L.circleMarker(
+                [37.936853, -122.353099],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_ba0ecafaed0f9b3ed92625575748cec9.bindTooltip(
+                `<div>
+                     Richmond
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_70a3f1ff0ae98711e21f3eedd463455b = L.circleMarker(
+                [37.9250860000001, -122.316794],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_70a3f1ff0ae98711e21f3eedd463455b.bindTooltip(
+                `<div>
+                     El Cerrito del Norte
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_939cbed5f01df182965b4ebb3a3f9e55 = L.circleMarker(
+                [37.902632, -122.298904],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_939cbed5f01df182965b4ebb3a3f9e55.bindTooltip(
+                `<div>
+                     El Cerrito Plaza
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b80d957bd4cb3045b3c70a00264a3a11 = L.circleMarker(
+                [37.8739670000001, -122.28344],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_b80d957bd4cb3045b3c70a00264a3a11.bindTooltip(
+                `<div>
+                     North Berkeley
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f0ef47e9cba3bd9a1fa786bbdf63650 = L.circleMarker(
+                [37.870104, -122.268133],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_5f0ef47e9cba3bd9a1fa786bbdf63650.bindTooltip(
+                `<div>
+                     Downtown Berkeley
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_decb61cf66a989dac5c848fe2417cbd3 = L.circleMarker(
+                [37.8528030000001, -122.270062],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_decb61cf66a989dac5c848fe2417cbd3.bindTooltip(
+                `<div>
+                     Ashby
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3d36a4426eced4c3e667d91570f9336 = L.circleMarker(
+                [37.829065, -122.26704],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_e3d36a4426eced4c3e667d91570f9336.bindTooltip(
+                `<div>
+                     MacArthur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3676e7c5c6e349e288803be32c0e125c = L.circleMarker(
+                [37.80835, -122.268602],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_3676e7c5c6e349e288803be32c0e125c.bindTooltip(
+                `<div>
+                     19th St. Oakland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df2802c6c5f055384b5bd8cb0d785c5b = L.circleMarker(
+                [37.803768, -122.27145],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_df2802c6c5f055384b5bd8cb0d785c5b.bindTooltip(
+                `<div>
+                     12th St. Oakland City Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b34c30757c3a87de825310919ae23134 = L.circleMarker(
+                [37.797027, -122.26518],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_b34c30757c3a87de825310919ae23134.bindTooltip(
+                `<div>
+                     Lake Merritt
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f39296d70a1a227903c569af7d1eb50 = L.circleMarker(
+                [37.7748360000001, -122.224175],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_1f39296d70a1a227903c569af7d1eb50.bindTooltip(
+                `<div>
+                     Fruitvale
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5368506b03fd5437fb73c38d37f18c95 = L.circleMarker(
+                [37.7536610000001, -122.196869],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_5368506b03fd5437fb73c38d37f18c95.bindTooltip(
+                `<div>
+                     Coliseum/Oakland Airport
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39599ed6dc5a5f1cdd02d5c44e29b115 = L.circleMarker(
+                [37.7219470000001, -122.160844],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_39599ed6dc5a5f1cdd02d5c44e29b115.bindTooltip(
+                `<div>
+                     San Leandro
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2e2e05c2fd44584c9185045b9f3b847 = L.circleMarker(
+                [37.696924, -122.126514],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_f2e2e05c2fd44584c9185045b9f3b847.bindTooltip(
+                `<div>
+                     Bay Fair
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b2278917950447fe0a5b38ce61ca5b2 = L.circleMarker(
+                [37.669723, -122.087018],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_3b2278917950447fe0a5b38ce61ca5b2.bindTooltip(
+                `<div>
+                     Hayward
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c7c332aef5202c397c9ced7379c9ba52 = L.circleMarker(
+                [37.634375, -122.057189],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_c7c332aef5202c397c9ced7379c9ba52.bindTooltip(
+                `<div>
+                     South Hayward
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3ab117f09b18f22a8167b24b491a225 = L.circleMarker(
+                [37.59063, -122.017388],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_d3ab117f09b18f22a8167b24b491a225.bindTooltip(
+                `<div>
+                     Union City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fb78c9f819eaee8334aea0a8cd3aea2 = L.circleMarker(
+                [37.557465, -121.976608],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_1fb78c9f819eaee8334aea0a8cd3aea2.bindTooltip(
+                `<div>
+                     Fremont
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1c5ed729bd0aad41cba44dca9e99407 = L.circleMarker(
+                [37.973737, -122.029095],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_b1c5ed729bd0aad41cba44dca9e99407.bindTooltip(
+                `<div>
+                     Concord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cd17103727e08f7654e4be818c10086 = L.circleMarker(
+                [37.9284680000001, -122.056012],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_2cd17103727e08f7654e4be818c10086.bindTooltip(
+                `<div>
+                     Pleasant Hill/Contra Costa Centre
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec69c8fd60b823516a5218847e867fa8 = L.circleMarker(
+                [37.905522, -122.067527],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_ec69c8fd60b823516a5218847e867fa8.bindTooltip(
+                `<div>
+                     Walnut Creek
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94eb9749b4a6dd094bd91c813a122fdc = L.circleMarker(
+                [37.893176, -122.12463],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_94eb9749b4a6dd094bd91c813a122fdc.bindTooltip(
+                `<div>
+                     Lafayette
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_70dda1b3d9bf2d2985781a5ea3a00af6 = L.circleMarker(
+                [37.878361, -122.183791],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_70dda1b3d9bf2d2985781a5ea3a00af6.bindTooltip(
+                `<div>
+                     Orinda
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b89a3edefa623b70c78465bb9ab5d1d = L.circleMarker(
+                [37.844702, -122.251371],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_3b89a3edefa623b70c78465bb9ab5d1d.bindTooltip(
+                `<div>
+                     Rockridge
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb6d9b2d1041fc5545160567546d80d3 = L.circleMarker(
+                [37.804872, -122.29514],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_fb6d9b2d1041fc5545160567546d80d3.bindTooltip(
+                `<div>
+                     West Oakland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_047e06cea987f9ebdf13bb226f938c9c = L.circleMarker(
+                [37.792874, -122.39702],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_047e06cea987f9ebdf13bb226f938c9c.bindTooltip(
+                `<div>
+                     Embarcadero
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_35d52b18809106d5edf317c0afbc4e27 = L.circleMarker(
+                [37.789405, -122.401066],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_35d52b18809106d5edf317c0afbc4e27.bindTooltip(
+                `<div>
+                     Montgomery St.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98f5a980eba3c336bda635178a8dd99f = L.circleMarker(
+                [37.7844710000001, -122.407974],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_98f5a980eba3c336bda635178a8dd99f.bindTooltip(
+                `<div>
+                     Powell St.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24de9e802a5f95a9d5308b11f473d826 = L.circleMarker(
+                [37.779732, -122.414123],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_24de9e802a5f95a9d5308b11f473d826.bindTooltip(
+                `<div>
+                     Civic Center/UN Plaza
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8e581f2db64541e786b923faed66478 = L.circleMarker(
+                [37.7650620000001, -122.419694],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_f8e581f2db64541e786b923faed66478.bindTooltip(
+                `<div>
+                     16th St. Mission
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8edf402d652fbe1d425eb1d9a28c7e4 = L.circleMarker(
+                [37.7524700000001, -122.418143],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_d8edf402d652fbe1d425eb1d9a28c7e4.bindTooltip(
+                `<div>
+                     24th St. Mission
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c37770272fa4fef24d6e1138b2030531 = L.circleMarker(
+                [37.733064, -122.433817],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_c37770272fa4fef24d6e1138b2030531.bindTooltip(
+                `<div>
+                     Glen Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1afc1cb87c798e5ae5201570e7d7f76 = L.circleMarker(
+                [37.721585, -122.447506],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_a1afc1cb87c798e5ae5201570e7d7f76.bindTooltip(
+                `<div>
+                     Balboa Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0771c01aa1e54c90f515a7194560a823 = L.circleMarker(
+                [37.7061210000001, -122.469081],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_0771c01aa1e54c90f515a7194560a823.bindTooltip(
+                `<div>
+                     Daly City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5097de27b1c03170be698b7ba2d77777 = L.circleMarker(
+                [37.684638, -122.466233],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_5097de27b1c03170be698b7ba2d77777.bindTooltip(
+                `<div>
+                     Colma
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c1abe1a16931556e2fc26282a18dc96 = L.circleMarker(
+                [37.690746, -122.075602],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_9c1abe1a16931556e2fc26282a18dc96.bindTooltip(
+                `<div>
+                     Castro Valley
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3573ef67f30b6b02297864e91465bed = L.circleMarker(
+                [37.701687, -121.899179],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_e3573ef67f30b6b02297864e91465bed.bindTooltip(
+                `<div>
+                     Dublin/Pleasanton
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6078dcec43e9a2f1c1d959ade4f8400 = L.circleMarker(
+                [38.0031930000001, -122.024653],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_d6078dcec43e9a2f1c1d959ade4f8400.bindTooltip(
+                `<div>
+                     North Concord/Martinez
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b77a4ab5eeb0ca32562e8b1ab5897515 = L.circleMarker(
+                [38.0189140000001, -121.945154],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_b77a4ab5eeb0ca32562e8b1ab5897515.bindTooltip(
+                `<div>
+                     Pittsburg/Bay Point
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ca547d9da41b3969e0ecae09ae15c2c = L.circleMarker(
+                [37.6642450000001, -122.44396],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_1ca547d9da41b3969e0ecae09ae15c2c.bindTooltip(
+                `<div>
+                     South San Francisco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_64babeada7f12ee9d15cdd91335970f8 = L.circleMarker(
+                [37.637761, -122.416287],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_64babeada7f12ee9d15cdd91335970f8.bindTooltip(
+                `<div>
+                     San Bruno
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3c4da965bf07a70e8ff749c738b7ac97 = L.circleMarker(
+                [37.6159660000001, -122.392409],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_3c4da965bf07a70e8ff749c738b7ac97.bindTooltip(
+                `<div>
+                     San Francisco Int'l Airport
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b7968675bdbe59ebd7f09030dd821c9 = L.circleMarker(
+                [37.600271, -122.386702],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_4b7968675bdbe59ebd7f09030dd821c9.bindTooltip(
+                `<div>
+                     Millbrae
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b16f0915e134ca2ca223a650ac0eb6cb = L.circleMarker(
+                [37.699756, -121.92824],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_b16f0915e134ca2ca223a650ac0eb6cb.bindTooltip(
+                `<div>
+                     West Dublin/Pleasanton
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06274c881d68fac315765fb02e15fbeb = L.circleMarker(
+                [37.713238, -122.212191],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_06274c881d68fac315765fb02e15fbeb.bindTooltip(
+                `<div>
+                     Oakland Airport
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f0438d49db03e8c4dbf3b7c1a752070 = L.circleMarker(
+                [37.502171, -121.939313],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_0f0438d49db03e8c4dbf3b7c1a752070.bindTooltip(
+                `<div>
+                     Warm Springs/South Fremont
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bdf4c137d1720246cffe6769ebc47587 = L.circleMarker(
+                [38.016903568, -121.889259421],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_bdf4c137d1720246cffe6769ebc47587.bindTooltip(
+                `<div>
+                     Pittsburg Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df2f412e7ba14a183ca7195bbe328ec3 = L.circleMarker(
+                [37.995295013, -121.779916466],
+                {"bubblingMouseEvents": true, "color": "#1d3557", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6e682fa61ab96c10639cb5e0f0fa2890);
+        
+    
+            circle_marker_df2f412e7ba14a183ca7195bbe328ec3.bindTooltip(
+                `<div>
+                     Antioch Station
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_6e682fa61ab96c10639cb5e0f0fa2890.addTo(map_9f3da562120bd588e16cbc60f3e65891);
+        
+    
+            L.Control.TimeDimensionCustom = L.Control.TimeDimension.extend({
+                _getDisplayDateFormat: function(date){
+                    var newdate = new moment(date);
+                    console.log(newdate)
+                    return newdate.format("YYYY");
+                }
+            });
+            map_9f3da562120bd588e16cbc60f3e65891.timeDimension = L.timeDimension(
+                {
+                    period: "P1Y",
+                }
+            );
+            var timeDimensionControl = new L.Control.TimeDimensionCustom(
+                {
+  "position": "bottomleft",
+  "minSpeed": 0.1,
+  "maxSpeed": 5,
+  "autoPlay": false,
+  "loopButton": true,
+  "timeSliderDragUpdate": true,
+  "speedSlider": true,
+  "playerOptions": {
+  "transitionTime": 500,
+  "loop": false,
+  "startOver": true,
+},
+}
+            );
+            map_9f3da562120bd588e16cbc60f3e65891.addControl(this.timeDimensionControl);
+
+            var geoJsonLayer = L.geoJson({"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.160119206823, 37.721998759438]}, "properties": {"times": ["2016-01-01"], "popup": "<b>Project:</b> Cornerstone Family Apartments<br><b>Year:</b> 2016<br><b>County:</b> Alameda<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 113<br><b>Distance to BART:</b> 0.04 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.50411665018772}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.266438422592, 37.800009032447]}, "properties": {"times": ["2016-01-01"], "popup": "<b>Project:</b> 1110 Jackson<br><b>Year:</b> 2016<br><b>County:</b> Alameda<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 70<br><b>Distance to BART:</b> 0.22 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.6932802122726045}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.886265486127, 38.010974943175]}, "properties": {"times": ["2016-01-01"], "popup": "<b>Project:</b> Stoneman Village<br><b>Year:</b> 2016<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 145<br><b>Distance to BART:</b> 0.44 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.633275663033837}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.407330771605, 37.779521991071]}, "properties": {"times": ["2017-01-01"], "popup": "<b>Project:</b> Bill Sorro Community<br><b>Year:</b> 2017<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 66<br><b>Distance to BART:</b> 0.34 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.499230723708769}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.271555737675, 37.851326300622]}, "properties": {"times": ["2017-01-01"], "popup": "<b>Project:</b> Harper Crossing<br><b>Year:</b> 2017<br><b>County:</b> Alameda<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 41<br><b>Distance to BART:</b> 0.13 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.122499389946279}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.275532992268, 37.806113908181]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> Civic Center 14 TOD<br><b>Year:</b> 2018<br><b>County:</b> Alameda<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 39<br><b>Distance to BART:</b> 0.28 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 4.995998398718719}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.26955664686, 37.813670425188]}, "properties": {"times": ["2016-01-01"], "popup": "<b>Project:</b> Northgate Terrace Apartments<br><b>Year:</b> 2016<br><b>County:</b> Alameda<br><b>Housing Type:</b> At-Risk<br><b>Affordable Units:</b> 199<br><b>Distance to BART:</b> 0.37 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 11.285388783732708}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.086529310479, 37.672451356295]}, "properties": {"times": ["2017-01-01"], "popup": "<b>Project:</b> Downtown Hayward Senior Apartments<br><b>Year:</b> 2017<br><b>County:</b> Alameda<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 59<br><b>Distance to BART:</b> 0.19 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.144916598294887}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.928646658998, 37.70272857855]}, "properties": {"times": ["2017-01-01"], "popup": "<b>Project:</b> Dublin Family Apartments<br><b>Year:</b> 2017<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 65<br><b>Distance to BART:</b> 0.21 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.449806198638839}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.302721565782, 37.807782718669]}, "properties": {"times": ["2016-01-01"], "popup": "<b>Project:</b> Marcus Garvey Hismen Hin-Nu (Site A)<br><b>Year:</b> 2016<br><b>County:</b> Alameda<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 111<br><b>Distance to BART:</b> 0.46 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.42852300228219}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.417160073233, 37.784365309646]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> 666 Ellis Street<br><b>Year:</b> 2018<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 99<br><b>Distance to BART:</b> 0.36 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.95989949685296}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.416127917936, 37.782587512101]}, "properties": {"times": ["2016-01-01"], "popup": "<b>Project:</b> 430 Turk Street<br><b>Year:</b> 2016<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 89<br><b>Distance to BART:</b> 0.23 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.547184905645283}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.412599875759, 37.785778377073]}, "properties": {"times": ["2017-01-01"], "popup": "<b>Project:</b> O'Farrell Towers<br><b>Year:</b> 2017<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 100<br><b>Distance to BART:</b> 0.27 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.0}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.061091053074, 37.930379545613]}, "properties": {"times": ["2016-01-01"], "popup": "<b>Project:</b> The Oaks Apartments<br><b>Year:</b> 2016<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 35<br><b>Distance to BART:</b> 0.31 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 4.732863826479693}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.394074444911, 37.788294915739]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> Transbay Block 8 - Affordable Apartments<br><b>Year:</b> 2019<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 79<br><b>Distance to BART:</b> 0.35 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.110555533852471}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.394480949229, 37.787379017518]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> Transbay Block 8 - 80/20 Apartments<br><b>Year:</b> 2019<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 70<br><b>Distance to BART:</b> 0.39 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.6932802122726045}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.393951044766, 37.789584962813]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> Transbay Block 7<br><b>Year:</b> 2018<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 119<br><b>Distance to BART:</b> 0.28 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.726969691708572}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.412217837846, 37.776533288838]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> Canon Kip Community House<br><b>Year:</b> 2018<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 103<br><b>Distance to BART:</b> 0.24 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.119113252073776}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.409591722941, 37.780354125355]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> 1036 Mission Family Housing<br><b>Year:</b> 2018<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 83<br><b>Distance to BART:</b> 0.25 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.288346863315439}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.425359784521, 37.766281798547]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> Mission Dolores<br><b>Year:</b> 2018<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 90<br><b>Distance to BART:</b> 0.32 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.589466384404111}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.411987558707, 37.785024464998]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> 350 Ellis<br><b>Year:</b> 2018<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 96<br><b>Distance to BART:</b> 0.22 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.83836717690617}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.402406958038, 37.781974670917]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> 320 & 330 Clementina<br><b>Year:</b> 2019<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 274<br><b>Distance to BART:</b> 0.35 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 13.242356285797479}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.066646010484, 37.911069518412]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> Riviera Family Apartments<br><b>Year:</b> 2018<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 57<br><b>Distance to BART:</b> 0.39 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.0398675482166}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.270128263364, 37.812899243378]}, "properties": {"times": ["2017-01-01"], "popup": "<b>Project:</b> Providence House Oakland<br><b>Year:</b> 2017<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 40<br><b>Distance to BART:</b> 0.33 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.059644256269408}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.394583499266, 37.787298015923]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> 500 Folsom (also known as Transbay 9)<br><b>Year:</b> 2019<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 108<br><b>Distance to BART:</b> 0.38 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.313843876330612}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.197172865508, 37.754593550794]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> Coliseum Connections<br><b>Year:</b> 2019<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 55<br><b>Distance to BART:</b> 0.07 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.932958789676531}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.270652827978, 37.802447487785]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> St. Marks Apartments<br><b>Year:</b> 2018<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 100<br><b>Distance to BART:</b> 0.10 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.0}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.06693075104, 37.901404633098]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> St. Paul's Commons<br><b>Year:</b> 2019<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 44<br><b>Distance to BART:</b> 0.29 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.30659966456864}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.41092887951, 37.784390842041]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> Eddy & Taylor Family Housing<br><b>Year:</b> 2019<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 112<br><b>Distance to BART:</b> 0.16 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.46640419540669}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.941967010654, 38.024608092377]}, "properties": {"times": ["2017-01-01"], "popup": "<b>Project:</b> Willowbrook Apartments<br><b>Year:</b> 2017<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 71<br><b>Distance to BART:</b> 0.43 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.740919818541087}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.304549444077, 37.904402526875]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> Church Lane and Idaho Apartments (Site B)<br><b>Year:</b> 2018<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 49<br><b>Distance to BART:</b> 0.33 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.6000000000000005}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.951315106213, 38.023734958434]}, "properties": {"times": ["2018-01-01"], "popup": "<b>Project:</b> Carena Scattered Site Renovation (Site C - Elaine Null Apartments)<br><b>Year:</b> 2018<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 111<br><b>Distance to BART:</b> 0.47 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.42852300228219}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.943622018634, 37.50414149119]}, "properties": {"times": ["2020-01-01"], "popup": "<b>Project:</b> Warm Springs Inclusionary<br><b>Year:</b> 2020<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 101<br><b>Distance to BART:</b> 0.27 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.039900496896712}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.415007295609, 37.748353156425]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> 1296 Shotwell Senior Housing<br><b>Year:</b> 2019<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 93<br><b>Distance to BART:</b> 0.33 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.7149206087943645}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.347617050476, 37.936214591973]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Twenty One and Twenty Three Nevin<br><b>Year:</b> 2021<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 268<br><b>Distance to BART:</b> 0.30 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 13.096564434995921}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.272850737268, 37.811892332477]}, "properties": {"times": ["2020-01-01"], "popup": "<b>Project:</b> Embark Apartments<br><b>Year:</b> 2020<br><b>County:</b> Alameda<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 61<br><b>Distance to BART:</b> 0.34 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.248199740725323}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.4198177915, 37.765842755104]}, "properties": {"times": ["2020-01-01"], "popup": "<b>Project:</b> 1950 Mission Street<br><b>Year:</b> 2020<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 155<br><b>Distance to BART:</b> 0.05 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.959919678390987}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.265098196863, 37.797698940573]}, "properties": {"times": ["2020-01-01"], "popup": "<b>Project:</b> Madison Park Apartments<br><b>Year:</b> 2020<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 96<br><b>Distance to BART:</b> 0.05 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.83836717690617}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.415277640302, 37.764221513745]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> 2060 Folsom Family Housing<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 126<br><b>Distance to BART:</b> 0.25 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.97997772825746}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.268570830102, 37.802503302437]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> Empyrean Harrison Renovation (Site A)<br><b>Year:</b> 2019<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 146<br><b>Distance to BART:</b> 0.18 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.666436778875658}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.93726852753, 37.505206983798]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Warm Springs TOD Village Affordable #1<br><b>Year:</b> 2021<br><b>County:</b> Alameda<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 70<br><b>Distance to BART:</b> 0.24 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.6932802122726045}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.274105794441, 37.807873852336]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Oak Grove North & South<br><b>Year:</b> 2021<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 149<br><b>Distance to BART:</b> 0.30 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.765244492586962}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.399705399356, 37.798808708671]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> 88 Broadway<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 114<br><b>Distance to BART:</b> 0.44 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.541662601625049}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.398835917247, 37.799218399335]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> 735 Davis<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 52<br><b>Distance to BART:</b> 0.45 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.768882040742383}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.413277226994, 37.781035629796]}, "properties": {"times": ["2020-01-01"], "popup": "<b>Project:</b> Dorothy Day Community<br><b>Year:</b> 2020<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 99<br><b>Distance to BART:</b> 0.10 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.95989949685296}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.273195204963, 37.809790240029]}, "properties": {"times": ["2019-01-01"], "popup": "<b>Project:</b> San Pablo Hotel<br><b>Year:</b> 2019<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 142<br><b>Distance to BART:</b> 0.27 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.533100230250389}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.417577373792, 37.765365704591]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> 490 South Van Ness Ave<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 80<br><b>Distance to BART:</b> 0.12 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.155417527999328}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.415397370816, 37.765490914204]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> 1990 Folsom<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 142<br><b>Distance to BART:</b> 0.24 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.533100230250389}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.411967766505, 37.752568239007]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Casa de la Mision<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 44<br><b>Distance to BART:</b> 0.34 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.30659966456864}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.158918944702, 37.720180230539]}, "properties": {"times": ["2023-01-01"], "popup": "<b>Project:</b> Loro Landing (FKA: Parrott Street Apartments)<br><b>Year:</b> 2023<br><b>County:</b> Alameda<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 61<br><b>Distance to BART:</b> 0.16 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.248199740725323}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.41705996074, 37.749985988076]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Abel Gonzales Apartments<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 29<br><b>Distance to BART:</b> 0.18 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 4.308131845707603}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.418224473179, 37.748033877631]}, "properties": {"times": ["2020-01-01"], "popup": "<b>Project:</b> Bernal Gateway Apartments<br><b>Year:</b> 2020<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 54<br><b>Distance to BART:</b> 0.31 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.878775382679628}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.41935777773, 37.783020465813]}, "properties": {"times": ["2022-01-01"], "popup": "<b>Project:</b> Eastern Park Apartments<br><b>Year:</b> 2022<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 201<br><b>Distance to BART:</b> 0.37 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 11.341957503006261}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.413955308072, 37.783702263318]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Hamlin Hotel<br><b>Year:</b> 2021<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 67<br><b>Distance to BART:</b> 0.27 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.5482822174979605}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.262514266796, 37.80185095836]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Noble Tower Apartments<br><b>Year:</b> 2021<br><b>County:</b> Alameda<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 194<br><b>Distance to BART:</b> 0.36 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 11.142710621747296}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.194797096999, 37.755258110267]}, "properties": {"times": ["2022-01-01"], "popup": "<b>Project:</b> Coliseum Place<br><b>Year:</b> 2022<br><b>County:</b> Alameda<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 58<br><b>Distance to BART:</b> 0.16 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 6.092618484691127}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.94196660131, 38.024414780207]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Hidden Cove Apartments<br><b>Year:</b> 2021<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 87<br><b>Distance to BART:</b> 0.42 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.4619032424710525}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.412356214923, 37.748952351347]}, "properties": {"times": ["2020-01-01"], "popup": "<b>Project:</b> Bernal Dwellings<br><b>Year:</b> 2020<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 159<br><b>Distance to BART:</b> 0.40 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 10.087616170334794}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.270015064583, 37.872727954576]}, "properties": {"times": ["2022-01-01"], "popup": "<b>Project:</b> BFHP Hope Center Permanent Supportive Housing<br><b>Year:</b> 2022<br><b>County:</b> Alameda<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 53<br><b>Distance to BART:</b> 0.21 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.824087911424415}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.270015064583, 37.872727954576]}, "properties": {"times": ["2022-01-01"], "popup": "<b>Project:</b> BRIDGE Berkeley Way Affordable<br><b>Year:</b> 2022<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 88<br><b>Distance to BART:</b> 0.21 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.504665215717488}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.269664385039, 37.827166175141]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Aurora Apartments<br><b>Year:</b> 2021<br><b>County:</b> Alameda<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 43<br><b>Distance to BART:</b> 0.19 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.2459508194416005}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.410198920413, 37.779874765671]}, "properties": {"times": ["2022-01-01"], "popup": "<b>Project:</b> 1064 Mission Permanent Supportive Housing<br><b>Year:</b> 2022<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 256<br><b>Distance to BART:</b> 0.21 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 12.8}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.417456779503, 37.782596076785]}, "properties": {"times": ["2022-01-01"], "popup": "<b>Project:</b> 555 Larkin/500-520 Turk<br><b>Year:</b> 2022<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 107<br><b>Distance to BART:</b> 0.27 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.275264346230882}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.055003347103, 37.930166364809]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Coggins Square Apartments<br><b>Year:</b> 2021<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Large Family<br><b>Affordable Units:</b> 86<br><b>Distance to BART:</b> 0.13 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 7.418894796396564}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.409297145703, 37.783954871147]}, "properties": {"times": ["2023-01-01"], "popup": "<b>Project:</b> Ambassador 9%<br><b>Year:</b> 2023<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Special Needs<br><b>Affordable Units:</b> 35<br><b>Distance to BART:</b> 0.08 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 4.732863826479693}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-121.891789662177, 38.010486669415]}, "properties": {"times": ["2023-01-01"], "popup": "<b>Project:</b> The Atchison<br><b>Year:</b> 2023<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 200<br><b>Distance to BART:</b> 0.46 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 11.313708498984761}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.267736178222, 37.802049214271]}, "properties": {"times": ["2021-01-01"], "popup": "<b>Project:</b> Frank G Mar Apartments<br><b>Year:</b> 2021<br><b>County:</b> Alameda<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 117<br><b>Distance to BART:</b> 0.23 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 8.653323061113575}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.405335035504, 37.78110079104]}, "properties": {"times": ["2023-01-01"], "popup": "<b>Project:</b> 921 Howard Street<br><b>Year:</b> 2023<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 201<br><b>Distance to BART:</b> 0.27 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 11.341957503006261}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.409297145703, 37.783954871147]}, "properties": {"times": ["2022-01-01"], "popup": "<b>Project:</b> Ambassador Ritz<br><b>Year:</b> 2022<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 187<br><b>Distance to BART:</b> 0.08 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 10.939835464941876}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.357046905929, 37.93989625199]}, "properties": {"times": ["2023-01-01"], "popup": "<b>Project:</b> Hacienda<br><b>Year:</b> 2023<br><b>County:</b> Contra Costa<br><b>Housing Type:</b> Seniors<br><b>Affordable Units:</b> 148<br><b>Distance to BART:</b> 0.30 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.732420048477152}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.271708517435, 37.806342776001]}, "properties": {"times": ["2023-01-01"], "popup": "<b>Project:</b> Adcock Joyner Apartments<br><b>Year:</b> 2023<br><b>County:</b> Alameda<br><b>Housing Type:</b> At-Risk<br><b>Affordable Units:</b> 49<br><b>Distance to BART:</b> 0.18 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 5.6000000000000005}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.446213298558, 37.72130369407]}, "properties": {"times": ["2023-01-01"], "popup": "<b>Project:</b> Balboa Park Upper Yard<br><b>Year:</b> 2023<br><b>County:</b> San Francisco<br><b>Housing Type:</b> Non-Targeted<br><b>Affordable Units:</b> 130<br><b>Distance to BART:</b> 0.07 miles", "icon": "circle", "iconstyle": {"fillColor": "#e63946", "fillOpacity": 0.65, "stroke": true, "color": "#ffffff", "weight": 1, "radius": 9.121403400793104}}}]}, {
+                    pointToLayer: function (feature, latLng) {
+                        if (feature.properties.icon == 'marker') {
+                            if(feature.properties.iconstyle){
+                                return new L.Marker(latLng, {
+                                    icon: L.icon(feature.properties.iconstyle)});
+                            }
+                            //else
+                            return new L.Marker(latLng);
+                        }
+                        if (feature.properties.icon == 'circle') {
+                            if (feature.properties.iconstyle) {
+                                return new L.circleMarker(latLng, feature.properties.iconstyle)
+                                };
+                            //else
+                            return new L.circleMarker(latLng);
+                        }
+                        //else
+
+                        return new L.Marker(latLng);
+                    },
+                    style: function (feature) {
+                        return feature.properties.style;
+                    },
+                    onEachFeature: function(feature, layer) {
+                        if (feature.properties.popup) {
+                        layer.bindPopup(feature.properties.popup);
+                        }
+                        if (feature.properties.tooltip) {
+                        layer.bindTooltip(feature.properties.tooltip);
+                        }
+                    }
+                })
+
+            var timestamped_geo_json_950936d6c0ce7d2418e72e3e39c4003e = L.timeDimension.layer.geoJson(
+                geoJsonLayer,
+                {
+                    updateTimeDimension: true,
+                    addlastPoint: true,
+                    duration: undefined,
+                }
+            ).addTo(map_9f3da562120bd588e16cbc60f3e65891);
+        
+    
+            var layer_control_e969df10292866453106473ba531e5da_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_3eec6966f91858e9775f068d46165cf1,
+                },
+                overlays :  {
+                    "BART Stations" : feature_group_6e682fa61ab96c10639cb5e0f0fa2890,
+                },
+            };
+            let layer_control_e969df10292866453106473ba531e5da = L.control.layers(
+                layer_control_e969df10292866453106473ba531e5da_layers.base_layers,
+                layer_control_e969df10292866453106473ba531e5da_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_9f3da562120bd588e16cbc60f3e65891);
+
+        
+</script>
+</html>
