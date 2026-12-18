@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_cbbf06298fadf560ade9d89164e78b1b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_cbbf06298fadf560ade9d89164e78b1b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_cbbf06298fadf560ade9d89164e78b1b = L.map(
+                "map_cbbf06298fadf560ade9d89164e78b1b",
+                {
+                    center: [37.75, -122.2],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f6f7396351e35ae77ea56d6c4a32950d = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 16,
+  "maxNativeZoom": 16,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f6f7396351e35ae77ea56d6c4a32950d.addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            var circle_marker_7071dd5f7985722ed8426e0a17599006 = L.circleMarker(
+                [37.936853, -122.353099],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#930d0eff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.845706511329865, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_7071dd5f7985722ed8426e0a17599006.bindTooltip(
+                `<div>
+                     Richmond: 84% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eca7665a7ad635be5fc4e1f92115096c = L.circleMarker(
+                [37.9250860000001, -122.316794],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#900b0bff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.047469395006164, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_eca7665a7ad635be5fc4e1f92115096c.bindTooltip(
+                `<div>
+                     El Cerrito del Norte: 86% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5625b151799622d42511a6a833e423c = L.circleMarker(
+                [37.902632, -122.298904],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#920d0dff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.892877897088237, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_e5625b151799622d42511a6a833e423c.bindTooltip(
+                `<div>
+                     El Cerrito Plaza: 85% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c84e2a7edccba951a879af8befbbe2c = L.circleMarker(
+                [37.8739670000001, -122.28344],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9d1415ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.284220875004976, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_0c84e2a7edccba951a879af8befbbe2c.bindTooltip(
+                `<div>
+                     North Berkeley: 80% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f037622de966dd5b5f7e97fb3c88ef97 = L.circleMarker(
+                [37.870104, -122.268133],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39597ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.818861734554892, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_f037622de966dd5b5f7e97fb3c88ef97.bindTooltip(
+                `<div>
+                     Downtown Berkeley: 22% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe8494d5d423e8cff9c74d2fa4b17edb = L.circleMarker(
+                [37.8528030000001, -122.270062],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b02123ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.204142505014024, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_fe8494d5d423e8cff9c74d2fa4b17edb.bindTooltip(
+                `<div>
+                     Ashby: 72% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a52980411d822a2ac2373963e4e8d690 = L.circleMarker(
+                [37.829065, -122.26704],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c73033ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.924159708807727, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_a52980411d822a2ac2373963e4e8d690.bindTooltip(
+                `<div>
+                     MacArthur: 62% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_612d036857c4f333650a53984750937f = L.circleMarker(
+                [37.80835, -122.268602],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e44448ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.22906695244118, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_612d036857c4f333650a53984750937f.bindTooltip(
+                `<div>
+                     19th St. Oakland: 48% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_566939dca32da9de140d984e45cf9225 = L.circleMarker(
+                [37.803768, -122.27145],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ec5e62ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.042763893840746, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_566939dca32da9de140d984e45cf9225.bindTooltip(
+                `<div>
+                     12th St. Oakland City Center: 39% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0955eb89db262e4f71e7b1615436186 = L.circleMarker(
+                [37.797027, -122.26518],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d63a3dff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.066146959837326, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_c0955eb89db262e4f71e7b1615436186.bindTooltip(
+                `<div>
+                     Lake Merritt: 55% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebf7acea4a8301f5b2e2819f2f6405ed = L.circleMarker(
+                [37.7748360000001, -122.224175],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#af2022ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.241714930019846, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_ebf7acea4a8301f5b2e2819f2f6405ed.bindTooltip(
+                `<div>
+                     Fruitvale: 72% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e51189888e3f9ece183e80e6128e9416 = L.circleMarker(
+                [37.7536610000001, -122.196869],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d53a3dff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.083796142988447, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_e51189888e3f9ece183e80e6128e9416.bindTooltip(
+                `<div>
+                     Coliseum/Oakland Airport: 55% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f5b244bf531450ed4223a87619b76c35 = L.circleMarker(
+                [37.7219470000001, -122.160844],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b32325ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.04846254499307, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_f5b244bf531450ed4223a87619b76c35.bindTooltip(
+                `<div>
+                     San Leandro: 70% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b05dc87d95c1ca6c3977af21aca48650 = L.circleMarker(
+                [37.696924, -122.126514],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a5191aff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.865255588734026, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_b05dc87d95c1ca6c3977af21aca48650.bindTooltip(
+                `<div>
+                     Bay Fair: 77% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d6e02f92f5a6bbb08f73e74668fe4d3 = L.circleMarker(
+                [37.669723, -122.087018],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c22d30ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.157842956872429, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_1d6e02f92f5a6bbb08f73e74668fe4d3.bindTooltip(
+                `<div>
+                     Hayward: 63% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_70d1fffb00bc137d77babfe246e2fdd9 = L.circleMarker(
+                [37.634375, -122.057189],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aa1d1eff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.557708827376286, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_70d1fffb00bc137d77babfe246e2fdd9.bindTooltip(
+                `<div>
+                     South Hayward: 74% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c251b5e14de61905d5969903fc2e46d8 = L.circleMarker(
+                [37.59063, -122.017388],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b02123ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.19451719331688, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_c251b5e14de61905d5969903fc2e46d8.bindTooltip(
+                `<div>
+                     Union City: 72% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77b4ab4be1b88421af6cafaaaa9bdfc8 = L.circleMarker(
+                [37.557465, -121.976608],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b02123ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.195454246587687, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_77b4ab4be1b88421af6cafaaaa9bdfc8.bindTooltip(
+                `<div>
+                     Fremont: 72% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_943aef0774be98f6dc4e46f3909220ef = L.circleMarker(
+                [37.973737, -122.029095],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ad1f20ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.383642754189252, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_943aef0774be98f6dc4e46f3909220ef.bindTooltip(
+                `<div>
+                     Concord: 73% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7eed36e21b862701fa3eb375a6f5614b = L.circleMarker(
+                [37.9284680000001, -122.056012],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#920c0dff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.91418808107758, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_7eed36e21b862701fa3eb375a6f5614b.bindTooltip(
+                `<div>
+                     Pleasant Hill/Contra Costa Centre: 85% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e42be142e56784124b058ce0ce9c6c4b = L.circleMarker(
+                [37.905522, -122.067527],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ac1e1fff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.457463588938023, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_e42be142e56784124b058ce0ce9c6c4b.bindTooltip(
+                `<div>
+                     Walnut Creek: 74% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5cd375693d65f469982da20e836e8cfd = L.circleMarker(
+                [37.893176, -122.12463],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a61a1cff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.762256471024376, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_5cd375693d65f469982da20e836e8cfd.bindTooltip(
+                `<div>
+                     Lafayette: 76% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d783fc573b51e33956e4619f157ce31 = L.circleMarker(
+                [37.878361, -122.183791],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9a1213ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.474597778492004, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_9d783fc573b51e33956e4619f157ce31.bindTooltip(
+                `<div>
+                     Orinda: 82% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5dc0f77d126b4b7e0c4ef7f0848b149d = L.circleMarker(
+                [37.844702, -122.251371],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a81b1dff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.685903499208674, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_5dc0f77d126b4b7e0c4ef7f0848b149d.bindTooltip(
+                `<div>
+                     Rockridge: 75% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aff3310500d93838230bbed7944331ce = L.circleMarker(
+                [37.804872, -122.29514],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c1314ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.363481390685132, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_aff3310500d93838230bbed7944331ce.bindTooltip(
+                `<div>
+                     West Oakland: 81% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_940f28e356873a19e55f29986b7b2cb7 = L.circleMarker(
+                [37.792874, -122.39702],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f9bebeff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.172729201300695, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_940f28e356873a19e55f29986b7b2cb7.bindTooltip(
+                `<div>
+                     Embarcadero: 9% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d96a3612d1277dd17055583556111055 = L.circleMarker(
+                [37.789405, -122.401066],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fac7c7ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.7963952662760665, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_d96a3612d1277dd17055583556111055.bindTooltip(
+                `<div>
+                     Montgomery St.: 6% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eba64835649e189a90d7ba2d1b6e0864 = L.circleMarker(
+                [37.7844710000001, -122.407974],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f5a4a5ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.222569129971481, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_eba64835649e189a90d7ba2d1b6e0864.bindTooltip(
+                `<div>
+                     Powell St.: 17% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af3047b5175913dc03625981b1aa22db = L.circleMarker(
+                [37.779732, -122.414123],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f49e9fff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.4623618640440785, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_af3047b5175913dc03625981b1aa22db.bindTooltip(
+                `<div>
+                     Civic Center/UN Plaza: 19% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b79828c21e56449ea823b9e563e5ef1 = L.circleMarker(
+                [37.7650620000001, -122.419694],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ec5e61ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.067207164703921, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_0b79828c21e56449ea823b9e563e5ef1.bindTooltip(
+                `<div>
+                     16th St. Mission: 39% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a7d86e5cfea6136cea72c48961d0ef3 = L.circleMarker(
+                [37.7524700000001, -122.418143],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d3383bff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.244929174751906, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_9a7d86e5cfea6136cea72c48961d0ef3.bindTooltip(
+                `<div>
+                     24th St. Mission: 56% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_800db18bb43d7ad3dda93eeb4bac8e65 = L.circleMarker(
+                [37.733064, -122.433817],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aa1d1eff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.53524189030472, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_800db18bb43d7ad3dda93eeb4bac8e65.bindTooltip(
+                `<div>
+                     Glen Park: 74% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66daab173b375b0c17ec7aaf180b702b = L.circleMarker(
+                [37.721585, -122.447506],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#bf2b2dff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.35044668093685, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_66daab173b375b0c17ec7aaf180b702b.bindTooltip(
+                `<div>
+                     Balboa Park: 65% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9551cad2da510adb8964c6d95d67a35d = L.circleMarker(
+                [37.7061210000001, -122.469081],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cc3336ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.642912028258637, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_9551cad2da510adb8964c6d95d67a35d.bindTooltip(
+                `<div>
+                     Daly City: 59% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9416dd2e67deabc0d51c5b6bb0f44b44 = L.circleMarker(
+                [37.684638, -122.466233],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b52426ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.928433346454558, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_9416dd2e67deabc0d51c5b6bb0f44b44.bindTooltip(
+                `<div>
+                     Colma: 69% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4801e712775453536ce745da7330f8ff = L.circleMarker(
+                [37.690746, -122.075602],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#991112ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.526396922438014, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_4801e712775453536ce745da7330f8ff.bindTooltip(
+                `<div>
+                     Castro Valley: 82% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65608d12a7aa613023e36b5b80348b70 = L.circleMarker(
+                [37.701687, -121.899179],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a31819ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.968371046656493, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_65608d12a7aa613023e36b5b80348b70.bindTooltip(
+                `<div>
+                     Dublin/Pleasanton: 78% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cd9e141ae1223ebc3fbea4c86d68725 = L.circleMarker(
+                [38.0031930000001, -122.024653],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#900b0cff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.01308622066607, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_1cd9e141ae1223ebc3fbea4c86d68725.bindTooltip(
+                `<div>
+                     North Concord/Martinez: 86% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_916cfe3755a592bd4dab4b3e2d3f4cec = L.circleMarker(
+                [38.0189140000001, -121.945154],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7f0000ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_916cfe3755a592bd4dab4b3e2d3f4cec.bindTooltip(
+                `<div>
+                     Pittsburg/Bay Point: 93% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37b647c688d4f920062b43f12e3e41a2 = L.circleMarker(
+                [37.6642450000001, -122.44396],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a71b1cff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.713868812849924, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_37b647c688d4f920062b43f12e3e41a2.bindTooltip(
+                `<div>
+                     South San Francisco: 76% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2a9d711f1fed8f22ce835ac92c29512 = L.circleMarker(
+                [37.637761, -122.416287],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ca3235ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.748454111177388, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_d2a9d711f1fed8f22ce835ac92c29512.bindTooltip(
+                `<div>
+                     San Bruno: 60% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a91b84208fbcd0f49f69178c357610c2 = L.circleMarker(
+                [37.6159660000001, -122.392409],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fcdadaff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_a91b84208fbcd0f49f69178c357610c2.bindTooltip(
+                `<div>
+                     San Francisco Int'l Airport: 0% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3620b77242b54ef06bfc45250f6bbf84 = L.circleMarker(
+                [37.600271, -122.386702],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d1373aff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.315103065034535, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_3620b77242b54ef06bfc45250f6bbf84.bindTooltip(
+                `<div>
+                     Millbrae: 57% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e3c45f859141e7651d84bbb83586587 = L.circleMarker(
+                [37.699756, -121.92824],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b12223ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.137982072937167, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_6e3c45f859141e7651d84bbb83586587.bindTooltip(
+                `<div>
+                     West Dublin/Pleasanton: 71% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b6d02a240695eefcff1b95cba1fc0bd1 = L.circleMarker(
+                [37.713238, -122.212191],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fcdadaff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_b6d02a240695eefcff1b95cba1fc0bd1.bindTooltip(
+                `<div>
+                     Oakland Airport: 0% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e1c104db1509c8c4780df2f4065cc7a = L.circleMarker(
+                [37.502171, -121.939313],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e7464aff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.060542647887214, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_1e1c104db1509c8c4780df2f4065cc7a.bindTooltip(
+                `<div>
+                     Warm Springs/South Fremont: 47% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5139302367287745501000d55284ea7c = L.circleMarker(
+                [38.016903568, -121.889259421],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#910c0dff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.949727136239405, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_5139302367287745501000d55284ea7c.bindTooltip(
+                `<div>
+                     Pittsburg Center: 85% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82ad0765e9fba009a63dd2706f54ac2a = L.circleMarker(
+                [37.995295013, -121.779916466],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#810101ff", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.875087424745425, "stroke": true, "weight": 1}
+            ).addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+        
+    
+            circle_marker_82ad0765e9fba009a63dd2706f54ac2a.bindTooltip(
+                `<div>
+                     Antioch Station: 92% from home
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+    var color_map_b50df74a68034db7d365270f02f4bfa5 = {};
+
+    
+    color_map_b50df74a68034db7d365270f02f4bfa5.color = d3.scale.threshold()
+              .domain([0.0, 0.0018713516036009676, 0.0037427032072019353, 0.005614054810802903, 0.007485406414403871, 0.009356758018004839, 0.011228109621605807, 0.013099461225206773, 0.014970812828807741, 0.01684216443240871, 0.018713516036009677, 0.020584867639610645, 0.022456219243211614, 0.02432757084681258, 0.026198922450413546, 0.028070274054014514, 0.029941625657615482, 0.03181297726121645, 0.03368432886481742, 0.03555568046841839, 0.037427032072019355, 0.039298383675620316, 0.04116973527922129, 0.04304108688282225, 0.04491243848642323, 0.04678379009002419, 0.04865514169362516, 0.050526493297226124, 0.05239784490082709, 0.05426919650442806, 0.05614054810802903, 0.05801189971163, 0.059883251315230965, 0.06175460291883193, 0.0636259545224329, 0.06549730612603387, 0.06736865772963484, 0.0692400093332358, 0.07111136093683677, 0.07298271254043773, 0.07485406414403871, 0.07672541574763968, 0.07859676735124063, 0.0804681189548416, 0.08233947055844258, 0.08421082216204355, 0.0860821737656445, 0.08795352536924547, 0.08982487697284645, 0.09169622857644741, 0.09356758018004838, 0.09543893178364936, 0.09731028338725033, 0.09918163499085128, 0.10105298659445225, 0.10292433819805323, 0.10479568980165418, 0.10666704140525515, 0.10853839300885612, 0.11040974461245709, 0.11228109621605806, 0.11415244781965903, 0.11602379942326, 0.11789515102686096, 0.11976650263046193, 0.1216378542340629, 0.12350920583766387, 0.12538055744126483, 0.1272519090448658, 0.12912326064846677, 0.13099461225206774, 0.1328659638556687, 0.13473731545926967, 0.13660866706287064, 0.1384800186664716, 0.14035137027007255, 0.14222272187367355, 0.14409407347727451, 0.14596542508087545, 0.14783677668447645, 0.14970812828807742, 0.15157947989167836, 0.15345083149527936, 0.15532218309888032, 0.15719353470248126, 0.15906488630608226, 0.1609362379096832, 0.1628075895132842, 0.16467894111688516, 0.1665502927204861, 0.1684216443240871, 0.17029299592768807, 0.172164347531289, 0.17403569913489, 0.17590705073849094, 0.1777784023420919, 0.1796497539456929, 0.18152110554929385, 0.18339245715289482, 0.1852638087564958, 0.18713516036009675, 0.18900651196369772, 0.19087786356729872, 0.19274921517089966, 0.19462056677450065, 0.1964919183781016, 0.19836326998170256, 0.20023462158530356, 0.2021059731889045, 0.20397732479250547, 0.20584867639610646, 0.2077200279997074, 0.20959137960330837, 0.21146273120690937, 0.2133340828105103, 0.21520543441411127, 0.21707678601771224, 0.2189481376213132, 0.22081948922491418, 0.22269084082851515, 0.22456219243211611, 0.2264335440357171, 0.22830489563931805, 0.23017624724291902, 0.23204759884652, 0.23391895045012095, 0.23579030205372192, 0.2376616536573229, 0.23953300526092386, 0.24140435686452483, 0.2432757084681258, 0.24514706007172676, 0.24701841167532773, 0.2488897632789287, 0.25076111488252967, 0.25263246648613064, 0.2545038180897316, 0.25637516969333257, 0.25824652129693354, 0.2601178729005345, 0.2619892245041355, 0.26386057610773644, 0.2657319277113374, 0.2676032793149384, 0.26947463091853935, 0.2713459825221403, 0.2732173341257413, 0.27508868572934225, 0.2769600373329432, 0.2788313889365442, 0.2807027405401451, 0.2825740921437461, 0.2844454437473471, 0.286316795350948, 0.28818814695454903, 0.29005949855815, 0.2919308501617509, 0.29380220176535193, 0.2956735533689529, 0.2975449049725538, 0.29941625657615484, 0.3012876081797558, 0.3031589597833567, 0.30503031138695774, 0.3069016629905587, 0.3087730145941596, 0.31064436619776065, 0.3125157178013616, 0.3143870694049625, 0.3162584210085635, 0.3181297726121645, 0.3200011242157655, 0.3218724758193664, 0.3237438274229674, 0.3256151790265684, 0.3274865306301693, 0.3293578822337703, 0.3312292338373713, 0.3331005854409722, 0.33497193704457323, 0.3368432886481742, 0.3387146402517751, 0.34058599185537614, 0.3424573434589771, 0.344328695062578, 0.34620004666617904, 0.34807139826978, 0.3499427498733809, 0.3518141014769819, 0.3536854530805829, 0.3555568046841838, 0.3574281562877848, 0.3592995078913858, 0.36117085949498673, 0.3630422110985877, 0.3649135627021887, 0.36678491430578963, 0.3686562659093906, 0.3705276175129916, 0.37239896911659254, 0.3742703207201935, 0.37614167232379453, 0.37801302392739544, 0.3798843755309964, 0.38175572713459743, 0.38362707873819835, 0.3854984303417993, 0.3873697819454003, 0.3892411335490013, 0.3911124851526022, 0.3929838367562032, 0.3948551883598042, 0.3967265399634051, 0.3985978915670061, 0.4004692431706071, 0.402340594774208, 0.404211946377809, 0.40608329798141, 0.40795464958501093, 0.4098260011886119, 0.4116973527922129, 0.41356870439581384, 0.4154400559994148, 0.4173114076030158, 0.41918275920661674, 0.4210541108102177, 0.42292546241381873, 0.42479681401741964, 0.4266681656210206, 0.4285395172246216, 0.43041086882822255, 0.4322822204318235, 0.4341535720354245, 0.43602492363902545, 0.4378962752426264, 0.4397676268462274, 0.44163897844982836, 0.4435103300534293, 0.4453816816570303, 0.44725303326063126, 0.44912438486423223, 0.4509957364678332, 0.4528670880714342, 0.45473843967503513, 0.4566097912786361, 0.4584811428822371, 0.46035249448583804, 0.462223846089439, 0.46409519769304, 0.46596654929664094, 0.4678379009002419, 0.4697092525038429, 0.47158060410744385, 0.4734519557110448, 0.4753233073146458, 0.47719465891824675, 0.4790660105218477, 0.4809373621254487, 0.48280871372904965, 0.4846800653326506, 0.4865514169362516, 0.48842276853985256, 0.4902941201434535, 0.4921654717470545, 0.49403682335065546, 0.49590817495425643, 0.4977795265578574, 0.4996508781614583, 0.5015222297650593, 0.5033935813686603, 0.5052649329722613, 0.5071362845758622, 0.5090076361794632, 0.5108789877830642, 0.5127503393866651, 0.5146216909902661, 0.5164930425938671, 0.518364394197468, 0.520235745801069, 0.52210709740467, 0.523978449008271, 0.5258498006118718, 0.5277211522154729, 0.5295925038190739, 0.5314638554226748, 0.5333352070262758, 0.5352065586298768, 0.5370779102334776, 0.5389492618370787, 0.5408206134406797, 0.5426919650442806, 0.5445633166478816, 0.5464346682514826, 0.5483060198550834, 0.5501773714586845, 0.5520487230622855, 0.5539200746658864, 0.5557914262694874, 0.5576627778730884, 0.5595341294766892, 0.5614054810802902, 0.5632768326838913, 0.5651481842874923, 0.5670195358910932, 0.5688908874946942, 0.5707622390982952, 0.572633590701896, 0.5745049423054971, 0.5763762939090981, 0.578247645512699, 0.5801189971163, 0.581990348719901, 0.5838617003235018, 0.5857330519271029, 0.5876044035307039, 0.5894757551343048, 0.5913471067379058, 0.5932184583415068, 0.5950898099451076, 0.5969611615487086, 0.5988325131523097, 0.6007038647559106, 0.6025752163595116, 0.6044465679631126, 0.6063179195667134, 0.6081892711703144, 0.6100606227739155, 0.6119319743775165, 0.6138033259811174, 0.6156746775847184, 0.6175460291883192, 0.6194173807919202, 0.6212887323955213, 0.6231600839991223, 0.6250314356027232, 0.6269027872063242, 0.628774138809925, 0.630645490413526, 0.632516842017127, 0.6343881936207281, 0.636259545224329, 0.63813089682793, 0.640002248431531, 0.6418736000351318, 0.6437449516387328, 0.6456163032423339, 0.6474876548459348, 0.6493590064495358, 0.6512303580531368, 0.6531017096567376, 0.6549730612603386, 0.6568444128639397, 0.6587157644675407, 0.6605871160711416, 0.6624584676747426, 0.6643298192783434, 0.6662011708819444, 0.6680725224855454, 0.6699438740891465, 0.6718152256927474, 0.6736865772963484, 0.6755579288999493, 0.6774292805035502, 0.6793006321071512, 0.6811719837107523, 0.6830433353143532, 0.6849146869179542, 0.6867860385215551, 0.688657390125156, 0.690528741728757, 0.6924000933323581, 0.694271444935959, 0.69614279653956, 0.6980141481431609, 0.6998854997467618, 0.7017568513503628, 0.7036282029539638, 0.7054995545575649, 0.7073709061611658, 0.7092422577647668, 0.7111136093683676, 0.7129849609719686, 0.7148563125755696, 0.7167276641791707, 0.7185990157827716, 0.7204703673863726, 0.7223417189899735, 0.7242130705935744, 0.7260844221971754, 0.7279557738007765, 0.7298271254043774, 0.7316984770079784, 0.7335698286115793, 0.7354411802151802, 0.7373125318187812, 0.7391838834223822, 0.7410552350259832, 0.7429265866295842, 0.7447979382331851, 0.746669289836786, 0.748540641440387, 0.750411993043988, 0.7522833446475891, 0.75415469625119, 0.7560260478547909, 0.7578973994583919, 0.7597687510619928, 0.7616401026655938, 0.7635114542691949, 0.7653828058727958, 0.7672541574763967, 0.7691255090799977, 0.7709968606835986, 0.7728682122871996, 0.7747395638908006, 0.7766109154944016, 0.7784822670980026, 0.7803536187016035, 0.7822249703052044, 0.7840963219088054, 0.7859676735124064, 0.7878390251160075, 0.7897103767196084, 0.7915817283232093, 0.7934530799268102, 0.7953244315304112, 0.7971957831340122, 0.7990671347376133, 0.8009384863412142, 0.8028098379448151, 0.804681189548416, 0.806552541152017, 0.808423892755618, 0.8102952443592191, 0.81216659596282, 0.8140379475664209, 0.8159092991700219, 0.8177806507736228, 0.8196520023772238, 0.8215233539808248, 0.8233947055844258, 0.8252660571880267, 0.8271374087916277, 0.8290087603952286, 0.8308801119988296, 0.8327514636024306, 0.8346228152060317, 0.8364941668096325, 0.8383655184132335, 0.8402368700168344, 0.8421082216204354, 0.8439795732240364, 0.8458509248276375, 0.8477222764312384, 0.8495936280348393, 0.8514649796384403, 0.8533363312420412, 0.8552076828456422, 0.8570790344492432, 0.8589503860528442, 0.8608217376564451, 0.8626930892600461, 0.864564440863647, 0.866435792467248, 0.868307144070849, 0.87017849567445, 0.8720498472780509, 0.8739211988816519, 0.8757925504852528, 0.8776639020888538, 0.8795352536924548, 0.8814066052960559, 0.8832779568996567, 0.8851493085032577, 0.8870206601068586, 0.8888920117104596, 0.8907633633140606, 0.8926347149176616, 0.8945060665212625, 0.8963774181248635, 0.8982487697284645, 0.9001201213320654, 0.9019914729356664, 0.9038628245392674, 0.9057341761428684, 0.9076055277464693, 0.9094768793500703, 0.9113482309536712, 0.9132195825572722, 0.9150909341608732, 0.9169622857644742, 0.9188336373680751, 0.9207049889716761, 0.922576340575277, 0.924447692178878, 0.926319043782479, 0.92819039538608, 0.9300617469896809, 0.9319330985932819, 0.9338044501968829])
+              .range(['#fcdadaff', '#fcdadaff', '#fcd9d9ff', '#fcd9d9ff', '#fcd8d8ff', '#fcd7d7ff', '#fcd7d7ff', '#fcd6d6ff', '#fcd6d6ff', '#fcd5d5ff', '#fcd4d5ff', '#fcd4d4ff', '#fcd3d3ff', '#fbd3d3ff', '#fbd2d2ff', '#fbd1d2ff', '#fbd1d1ff', '#fbd0d1ff', '#fbd0d0ff', '#fbcfcfff', '#fbcfcfff', '#fbceceff', '#fbcdceff', '#fbcdcdff', '#fbcccdff', '#faccccff', '#facbcbff', '#facacbff', '#facacaff', '#fac9caff', '#fac9c9ff', '#fac8c9ff', '#fac7c8ff', '#fac7c7ff', '#fac6c7ff', '#fac6c6ff', '#fac5c6ff', '#fac4c5ff', '#f9c4c4ff', '#f9c3c4ff', '#f9c3c3ff', '#f9c2c3ff', '#f9c2c2ff', '#f9c1c2ff', '#f9c0c1ff', '#f9c0c0ff', '#f9bfc0ff', '#f9bfbfff', '#f9bebfff', '#f9bdbeff', '#f8bdbeff', '#f8bcbdff', '#f8bcbcff', '#f8bbbcff', '#f8babbff', '#f8babbff', '#f8b9baff', '#f8b9baff', '#f8b8b9ff', '#f8b7b8ff', '#f8b7b8ff', '#f8b6b7ff', '#f7b6b7ff', '#f7b5b6ff', '#f7b4b6ff', '#f7b4b5ff', '#f7b3b4ff', '#f7b3b4ff', '#f7b2b3ff', '#f7b2b3ff', '#f7b1b2ff', '#f7b0b2ff', '#f7b0b1ff', '#f7afb0ff', '#f7afb0ff', '#f6aeafff', '#f6adafff', '#f6adaeff', '#f6acadff', '#f6acadff', '#f6abacff', '#f6aaacff', '#f6aaabff', '#f6a9abff', '#f6a9aaff', '#f6a8a9ff', '#f6a7a9ff', '#f5a7a8ff', '#f5a6a8ff', '#f5a6a7ff', '#f5a5a7ff', '#f5a5a6ff', '#f5a4a5ff', '#f5a3a5ff', '#f5a3a4ff', '#f5a2a4ff', '#f5a2a3ff', '#f5a1a3ff', '#f5a0a2ff', '#f5a0a1ff', '#f49fa1ff', '#f49fa0ff', '#f49ea0ff', '#f49d9fff', '#f49d9fff', '#f49c9eff', '#f49c9dff', '#f49b9dff', '#f49a9cff', '#f49a9cff', '#f4999bff', '#f4999aff', '#f3989aff', '#f39899ff', '#f39799ff', '#f39698ff', '#f39698ff', '#f39597ff', '#f39596ff', '#f39496ff', '#f39395ff', '#f39395ff', '#f39294ff', '#f39294ff', '#f39193ff', '#f29092ff', '#f29092ff', '#f28f91ff', '#f28f91ff', '#f28e90ff', '#f28d90ff', '#f28d8fff', '#f28c8eff', '#f28c8eff', '#f28b8dff', '#f28b8dff', '#f28a8cff', '#f1898cff', '#f1898bff', '#f1888aff', '#f1888aff', '#f18789ff', '#f18689ff', '#f18688ff', '#f18587ff', '#f18587ff', '#f18486ff', '#f18386ff', '#f18385ff', '#f08285ff', '#f08284ff', '#f08183ff', '#f08083ff', '#f08082ff', '#f07f82ff', '#f07f81ff', '#f07e81ff', '#f07d80ff', '#f07d7fff', '#f07c7fff', '#f07c7eff', '#f07b7eff', '#ef7b7dff', '#ef7a7dff', '#ef797cff', '#ef797bff', '#ef787bff', '#ef787aff', '#ef777aff', '#ef7679ff', '#ef7679ff', '#ef7578ff', '#ef7577ff', '#ef7477ff', '#ee7376ff', '#ee7376ff', '#ee7275ff', '#ee7275ff', '#ee7174ff', '#ee7073ff', '#ee7073ff', '#ee6f72ff', '#ee6f72ff', '#ee6e71ff', '#ee6e70ff', '#ee6d70ff', '#ee6c6fff', '#ed6c6fff', '#ed6b6eff', '#ed6b6eff', '#ed6a6dff', '#ed696cff', '#ed696cff', '#ed686bff', '#ed686bff', '#ed676aff', '#ed666aff', '#ed6669ff', '#ed6568ff', '#ec6568ff', '#ec6467ff', '#ec6367ff', '#ec6366ff', '#ec6266ff', '#ec6265ff', '#ec6164ff', '#ec6164ff', '#ec6063ff', '#ec5f63ff', '#ec5f62ff', '#ec5e62ff', '#ec5e61ff', '#eb5d60ff', '#eb5c60ff', '#eb5c5fff', '#eb5b5fff', '#eb5b5eff', '#eb5a5dff', '#eb595dff', '#eb595cff', '#eb585cff', '#eb585bff', '#eb575bff', '#eb565aff', '#ea5659ff', '#ea5559ff', '#ea5558ff', '#ea5458ff', '#ea5357ff', '#ea5357ff', '#ea5256ff', '#ea5255ff', '#ea5155ff', '#ea5154ff', '#ea5054ff', '#ea4f53ff', '#e94f53ff', '#e94e52ff', '#e94e51ff', '#e94d51ff', '#e94c50ff', '#e94c50ff', '#e94b4fff', '#e94b4fff', '#e94a4eff', '#e9494dff', '#e9494dff', '#e9484cff', '#e9484cff', '#e8474bff', '#e8474bff', '#e8464aff', '#e7464aff', '#e7464aff', '#e74549ff', '#e64549ff', '#e64549ff', '#e54549ff', '#e54448ff', '#e44448ff', '#e44448ff', '#e44347ff', '#e34347ff', '#e34347ff', '#e24346ff', '#e24246ff', '#e14246ff', '#e14246ff', '#e14145ff', '#e04145ff', '#e04145ff', '#df4144ff', '#df4044ff', '#de4044ff', '#de4043ff', '#de3f43ff', '#dd3f43ff', '#dd3f42ff', '#dc3f42ff', '#dc3e42ff', '#dc3e42ff', '#db3e41ff', '#db3d41ff', '#da3d41ff', '#da3d40ff', '#d93d40ff', '#d93c40ff', '#d93c3fff', '#d83c3fff', '#d83b3fff', '#d73b3fff', '#d73b3eff', '#d63b3eff', '#d63a3eff', '#d63a3dff', '#d53a3dff', '#d5393dff', '#d4393cff', '#d4393cff', '#d3393cff', '#d3383cff', '#d3383bff', '#d2383bff', '#d2373bff', '#d1373aff', '#d1373aff', '#d1373aff', '#d03639ff', '#d03639ff', '#cf3639ff', '#cf3539ff', '#ce3538ff', '#ce3538ff', '#ce3538ff', '#cd3437ff', '#cd3437ff', '#cc3437ff', '#cc3336ff', '#cb3336ff', '#cb3336ff', '#cb3336ff', '#ca3235ff', '#ca3235ff', '#c93235ff', '#c93134ff', '#c93134ff', '#c83134ff', '#c83133ff', '#c73033ff', '#c73033ff', '#c63033ff', '#c62f32ff', '#c62f32ff', '#c52f32ff', '#c52f31ff', '#c42e31ff', '#c42e31ff', '#c32e30ff', '#c32d30ff', '#c32d30ff', '#c22d2fff', '#c22d2fff', '#c12c2fff', '#c12c2fff', '#c02c2eff', '#c02b2eff', '#c02b2eff', '#bf2b2dff', '#bf2b2dff', '#be2a2dff', '#be2a2cff', '#be2a2cff', '#bd292cff', '#bd292cff', '#bc292bff', '#bc292bff', '#bb282bff', '#bb282aff', '#bb282aff', '#ba272aff', '#ba2729ff', '#b92729ff', '#b92729ff', '#b82629ff', '#b82628ff', '#b82628ff', '#b72528ff', '#b72527ff', '#b62527ff', '#b62527ff', '#b52426ff', '#b52426ff', '#b52426ff', '#b42326ff', '#b42325ff', '#b32325ff', '#b32325ff', '#b32224ff', '#b22224ff', '#b22224ff', '#b12123ff', '#b12123ff', '#b02123ff', '#b02123ff', '#b02022ff', '#af2022ff', '#af2022ff', '#ae1f21ff', '#ae1f21ff', '#ad1f21ff', '#ad1f20ff', '#ad1e20ff', '#ac1e20ff', '#ac1e1fff', '#ab1d1fff', '#ab1d1fff', '#ab1d1fff', '#aa1d1eff', '#aa1c1eff', '#a91c1eff', '#a91c1dff', '#a81b1dff', '#a81b1dff', '#a81b1cff', '#a71b1cff', '#a71a1cff', '#a61a1cff', '#a61a1bff', '#a5191bff', '#a5191bff', '#a5191aff', '#a4191aff', '#a4181aff', '#a31819ff', '#a31819ff', '#a21719ff', '#a21719ff', '#a21718ff', '#a11718ff', '#a11618ff', '#a01617ff', '#a01617ff', '#a01517ff', '#9f1516ff', '#9f1516ff', '#9e1516ff', '#9e1416ff', '#9d1415ff', '#9d1415ff', '#9d1315ff', '#9c1314ff', '#9c1314ff', '#9b1314ff', '#9b1213ff', '#9a1213ff', '#9a1213ff', '#9a1113ff', '#991112ff', '#991112ff', '#981112ff', '#981011ff', '#981011ff', '#971011ff', '#970f10ff', '#960f10ff', '#960f10ff', '#950f0fff', '#950e0fff', '#950e0fff', '#940e0fff', '#940d0eff', '#930d0eff', '#930d0eff', '#920d0dff', '#920c0dff', '#920c0dff', '#910c0cff', '#910b0cff', '#900b0cff', '#900b0cff', '#8f0b0bff', '#8f0a0bff', '#8f0a0bff', '#8e0a0aff', '#8e090aff', '#8d090aff', '#8d0909ff', '#8d0909ff', '#8c0809ff', '#8c0809ff', '#8b0808ff', '#8b0708ff', '#8a0708ff', '#8a0707ff', '#8a0707ff', '#890607ff', '#890606ff', '#880606ff', '#880506ff', '#870506ff', '#870505ff', '#870505ff', '#860405ff', '#860404ff', '#850404ff', '#850304ff', '#840303ff', '#840303ff', '#840303ff', '#830203ff', '#830202ff', '#820202ff', '#820102ff', '#820101ff', '#810101ff', '#810101ff', '#800000ff', '#800000ff', '#7f0000ff', '#7f0000ff']);
+    
+
+    color_map_b50df74a68034db7d365270f02f4bfa5.x = d3.scale.linear()
+              .domain([0.0, 0.9338044501968829])
+              .range([0, 450 - 50]);
+
+    color_map_b50df74a68034db7d365270f02f4bfa5.legend = L.control({position: 'topright'});
+    color_map_b50df74a68034db7d365270f02f4bfa5.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_b50df74a68034db7d365270f02f4bfa5.legend.addTo(map_cbbf06298fadf560ade9d89164e78b1b);
+
+    color_map_b50df74a68034db7d365270f02f4bfa5.xAxis = d3.svg.axis()
+        .scale(color_map_b50df74a68034db7d365270f02f4bfa5.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 0.4669022250984414, 0.9338044501968829]);
+
+    color_map_b50df74a68034db7d365270f02f4bfa5.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_b50df74a68034db7d365270f02f4bfa5.g = color_map_b50df74a68034db7d365270f02f4bfa5.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_b50df74a68034db7d365270f02f4bfa5.g.selectAll("rect")
+        .data(color_map_b50df74a68034db7d365270f02f4bfa5.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_b50df74a68034db7d365270f02f4bfa5.x(color_map_b50df74a68034db7d365270f02f4bfa5.color.domain()[i - 1]) : color_map_b50df74a68034db7d365270f02f4bfa5.x.range()[0],
+            x1: i < color_map_b50df74a68034db7d365270f02f4bfa5.color.domain().length ? color_map_b50df74a68034db7d365270f02f4bfa5.x(color_map_b50df74a68034db7d365270f02f4bfa5.color.domain()[i]) : color_map_b50df74a68034db7d365270f02f4bfa5.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_b50df74a68034db7d365270f02f4bfa5.g.call(color_map_b50df74a68034db7d365270f02f4bfa5.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Share of riders coming from home (2024)");
+</script>
+</html>

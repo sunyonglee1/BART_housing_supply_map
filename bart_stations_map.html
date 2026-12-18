@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_77cb40fa029e897bcd0df9d8bcebc2b7 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script>$( function() {
+        $( ".maplegend" ).draggable({
+            start: function (event, ui) {
+                $(this).css({
+                    right: "auto",
+                    top: "auto",
+                    bottom: "auto"
+                });
+            }
+        });
+    });
+    </script>
+    <style type='text/css'>
+      .maplegend {
+        position: absolute;
+        z-index:9999;
+        background-color: rgba(255, 255, 255, .8);
+        border-radius: 5px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        padding: 10px;
+        font: 12px/14px Arial, Helvetica, sans-serif;
+        right: 10px;
+        bottom: 20px;
+      }
+      .maplegend .legend-title {
+        text-align: left;
+        margin-bottom: 5px;
+        font-weight: bold;
+        }
+      .maplegend .legend-scale ul {
+        margin: 0;
+        margin-bottom: 0px;
+        padding: 0;
+        float: left;
+        list-style: none;
+        }
+      .maplegend .legend-scale ul li {
+        list-style: none;
+        margin-left: 0;
+        line-height: 16px;
+        margin-bottom: 2px;
+        }
+      .maplegend ul.legend-labels li span {
+        display: block;
+        float: left;
+        height: 14px;
+        width: 14px;
+        margin-right: 5px;
+        margin-left: 0;
+        border: 0px solid #ccc;
+        }
+      .maplegend .legend-source {
+        color: #777;
+        clear: both;
+        }
+      .maplegend a {
+        color: #777;
+        }
+    </style>
+    
+</head>
+<body>
+    
+    
+    <div id='maplegend Total station exits, 2016–2024' class='maplegend'>
+        <div class='legend-title'>Total station exits, 2016–2024</div>
+        <div class='legend-scale'>
+            <ul class='legend-labels'>
+                <li><span style='background:#FDB515'></span>Less busy</li>
+                <li><span style='background:#3B7EA1'></span>Medium</li>
+                <li><span style='background:#D62728'></span>Busiest</li>
+            </ul>
+        </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_77cb40fa029e897bcd0df9d8bcebc2b7" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_77cb40fa029e897bcd0df9d8bcebc2b7 = L.map(
+                "map_77cb40fa029e897bcd0df9d8bcebc2b7",
+                {
+                    center: [37.76054250000005, -122.124498733],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_77cb40fa029e897bcd0df9d8bcebc2b7);
+
+            
+
+        
+    
+            map_77cb40fa029e897bcd0df9d8bcebc2b7.fitBounds(
+                [[37.502171, -122.469081], [38.0189140000001, -121.779916466]],
+                {}
+            );
+        
+    
+        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_styler(feature) {
+            switch(feature.id) {
+                case "0": case "3": case "15": case "16": case "21": case "22": case "34": case "35": case "37": case "39": case "40": case "43": case "44": case "45": case "46": case "47": 
+                    return {"color": "black", "fillColor": "#FDB515", "fillOpacity": 0.9, "weight": 1};
+                case "1": case "4": case "6": case "7": case "8": case "10": case "24": case "25": case "26": case "27": case "28": case "29": case "30": case "32": case "33": case "36": 
+                    return {"color": "black", "fillColor": "#D62728", "fillOpacity": 0.9, "weight": 1};
+                default:
+                    return {"color": "black", "fillColor": "#3B7EA1", "fillOpacity": 0.9, "weight": 1};
+            }
+        }
+        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 6,
+};
+            
+            let style = geo_json_f5d268246eb38c4572f3818ba5efe9d2_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_onEachFeature(feature, layer) {
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_f5d268246eb38c4572f3818ba5efe9d2.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_f5d268246eb38c4572f3818ba5efe9d2_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_f5d268246eb38c4572f3818ba5efe9d2 = L.geoJson(null, {
+                onEachFeature: geo_json_f5d268246eb38c4572f3818ba5efe9d2_onEachFeature,
+            
+                style: geo_json_f5d268246eb38c4572f3818ba5efe9d2_styler,
+                pointToLayer: geo_json_f5d268246eb38c4572f3818ba5efe9d2_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_f5d268246eb38c4572f3818ba5efe9d2_add (data) {
+            geo_json_f5d268246eb38c4572f3818ba5efe9d2
+                .addData(data);
+        }
+            geo_json_f5d268246eb38c4572f3818ba5efe9d2_add({"bbox": [-122.469081, 37.502171, -121.779916466, 38.0189140000001], "features": [{"bbox": [-122.353099, 37.936853, -122.353099, 37.936853], "geometry": {"coordinates": [-122.353099, 37.936853], "type": "Point"}, "id": "0", "properties": {"2016": 1296723.0, "2017": 1230615.0, "2018": 1198322.0, "2019": 1255080.0, "2020": 494306.0, "2021": 428026.0, "2022": 593327.0, "2023": 654337.0, "2024": 327496.0, "Station": "Richmond", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 7478232.0, "x": -122.353099, "y": 37.936853}, "type": "Feature"}, {"bbox": [-122.316794, 37.9250860000001, -122.316794, 37.9250860000001], "geometry": {"coordinates": [-122.316794, 37.9250860000001], "type": "Point"}, "id": "1", "properties": {"2016": 2675888.0, "2017": 2532622.0, "2018": 2394133.0, "2019": 2264155.0, "2020": 752875.0, "2021": 598682.0, "2022": 949346.0, "2023": 1060615.0, "2024": 540734.0, "Station": "El Cerrito del Norte", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 13769050.0, "x": -122.316794, "y": 37.925086}, "type": "Feature"}, {"bbox": [-122.298904, 37.902632, -122.298904, 37.902632], "geometry": {"coordinates": [-122.298904, 37.902632], "type": "Point"}, "id": "2", "properties": {"2016": 1527474.0, "2017": 1467789.0, "2018": 1418641.0, "2019": 1394462.0, "2020": 384980.0, "2021": 313034.0, "2022": 507783.0, "2023": 589094.0, "2024": 304509.0, "Station": "El Cerrito Plaza", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 7907766.0, "x": -122.298904, "y": 37.902632}, "type": "Feature"}, {"bbox": [-122.28344, 37.8739670000001, -122.28344, 37.8739670000001], "geometry": {"coordinates": [-122.28344, 37.8739670000001], "type": "Point"}, "id": "3", "properties": {"2016": 1440290.0, "2017": 1364801.0, "2018": 1286411.0, "2019": 1240495.0, "2020": 303436.0, "2021": 233008.0, "2022": 425763.0, "2023": 509938.0, "2024": 242938.0, "Station": "North Berkeley", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 7047080.0, "x": -122.28344, "y": 37.873967}, "type": "Feature"}, {"bbox": [-122.268133, 37.870104, -122.268133, 37.870104], "geometry": {"coordinates": [-122.268133, 37.870104], "type": "Point"}, "id": "4", "properties": {"2016": 4183087.0, "2017": 3879579.0, "2018": 3561621.0, "2019": 3432223.0, "2020": 863786.0, "2021": 742024.0, "2022": 1370265.0, "2023": 1537157.0, "2024": 789211.0, "Station": "Downtown Berkeley", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 20358953.0, "x": -122.268133, "y": 37.870104}, "type": "Feature"}, {"bbox": [-122.270062, 37.8528030000001, -122.270062, 37.8528030000001], "geometry": {"coordinates": [-122.270062, 37.8528030000001], "type": "Point"}, "id": "5", "properties": {"2016": 1667223.0, "2017": 1565970.0, "2018": 1492022.0, "2019": 1433297.0, "2020": 388879.0, "2021": 288449.0, "2022": 474088.0, "2023": 566745.0, "2024": 286735.0, "Station": "Ashby", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 8163408.0, "x": -122.270062, "y": 37.852803}, "type": "Feature"}, {"bbox": [-122.26704, 37.829065, -122.26704, 37.829065], "geometry": {"coordinates": [-122.26704, 37.829065], "type": "Point"}, "id": "6", "properties": {"2016": 2787639.0, "2017": 2685723.0, "2018": 2512469.0, "2019": 2523919.0, "2020": 742399.0, "2021": 575339.0, "2022": 919244.0, "2023": 1054827.0, "2024": 539462.0, "Station": "MacArthur", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 14341021.0, "x": -122.26704, "y": 37.829065}, "type": "Feature"}, {"bbox": [-122.268602, 37.80835, -122.268602, 37.80835], "geometry": {"coordinates": [-122.268602, 37.80835], "type": "Point"}, "id": "7", "properties": {"2016": 3752820.0, "2017": 3715442.0, "2018": 3667027.0, "2019": 3673865.0, "2020": 959114.0, "2021": 572635.0, "2022": 1030345.0, "2023": 1278613.0, "2024": 652368.0, "Station": "19th St. Oakland", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 19302229.0, "x": -122.268602, "y": 37.80835}, "type": "Feature"}, {"bbox": [-122.27145, 37.803768, -122.27145, 37.803768], "geometry": {"coordinates": [-122.27145, 37.803768], "type": "Point"}, "id": "8", "properties": {"2016": 4010670.0, "2017": 3881141.0, "2018": 3827215.0, "2019": 3876029.0, "2020": 1022014.0, "2021": 647696.0, "2022": 1127289.0, "2023": 1340809.0, "2024": 710924.0, "Station": "12th St. Oakland City Center", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 20443787.0, "x": -122.27145, "y": 37.803768}, "type": "Feature"}, {"bbox": [-122.26518, 37.797027, -122.26518, 37.797027], "geometry": {"coordinates": [-122.26518, 37.797027], "type": "Point"}, "id": "9", "properties": {"2016": 2176019.0, "2017": 2086942.0, "2018": 2095523.0, "2019": 2011639.0, "2020": 608591.0, "2021": 485415.0, "2022": 764530.0, "2023": 853879.0, "2024": 439715.0, "Station": "Lake Merritt", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11522253.0, "x": -122.26518, "y": 37.797027}, "type": "Feature"}, {"bbox": [-122.224175, 37.7748360000001, -122.224175, 37.7748360000001], "geometry": {"coordinates": [-122.224175, 37.7748360000001], "type": "Point"}, "id": "10", "properties": {"2016": 2616905.0, "2017": 2452102.0, "2018": 2403206.0, "2019": 2294535.0, "2020": 863140.0, "2021": 769768.0, "2022": 1035356.0, "2023": 1105941.0, "2024": 564270.0, "Station": "Fruitvale", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 14105223.0, "x": -122.224175, "y": 37.774836}, "type": "Feature"}, {"bbox": [-122.196869, 37.7536610000001, -122.196869, 37.7536610000001], "geometry": {"coordinates": [-122.196869, 37.7536610000001], "type": "Point"}, "id": "11", "properties": {"2016": 2370795.0, "2017": 2150529.0, "2018": 2128904.0, "2019": 1926350.0, "2020": 536155.0, "2021": 560648.0, "2022": 754397.0, "2023": 762690.0, "2024": 360440.0, "Station": "Coliseum/Oakland Airport", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11550908.0, "x": -122.196869, "y": 37.753661}, "type": "Feature"}, {"bbox": [-122.160844, 37.7219470000001, -122.160844, 37.7219470000001], "geometry": {"coordinates": [-122.160844, 37.7219470000001], "type": "Point"}, "id": "12", "properties": {"2016": 1853492.0, "2017": 1814174.0, "2018": 1809196.0, "2019": 1774673.0, "2020": 601264.0, "2021": 529255.0, "2022": 781551.0, "2023": 895640.0, "2024": 473683.0, "Station": "San Leandro", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10532928.0, "x": -122.160844, "y": 37.721947}, "type": "Feature"}, {"bbox": [-122.126514, 37.696924, -122.126514, 37.696924], "geometry": {"coordinates": [-122.126514, 37.696924], "type": "Point"}, "id": "13", "properties": {"2016": 1780092.0, "2017": 1685946.0, "2018": 1610256.0, "2019": 1540251.0, "2020": 545721.0, "2021": 466396.0, "2022": 669401.0, "2023": 729802.0, "2024": 370835.0, "Station": "Bay Fair", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9398700.0, "x": -122.126514, "y": 37.696924}, "type": "Feature"}, {"bbox": [-122.087018, 37.669723, -122.087018, 37.669723], "geometry": {"coordinates": [-122.087018, 37.669723], "type": "Point"}, "id": "14", "properties": {"2016": 1498467.0, "2017": 1408040.0, "2018": 1342219.0, "2019": 1311179.0, "2020": 437610.0, "2021": 362104.0, "2022": 544267.0, "2023": 609623.0, "2024": 314763.0, "Station": "Hayward", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 7828272.0, "x": -122.087018, "y": 37.669723}, "type": "Feature"}, {"bbox": [-122.057189, 37.634375, -122.057189, 37.634375], "geometry": {"coordinates": [-122.057189, 37.634375], "type": "Point"}, "id": "15", "properties": {"2016": 892731.0, "2017": 842657.0, "2018": 845461.0, "2019": 829373.0, "2020": 285657.0, "2021": 233686.0, "2022": 349450.0, "2023": 381855.0, "2024": 194845.0, "Station": "South Hayward", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4855715.0, "x": -122.057189, "y": 37.634375}, "type": "Feature"}, {"bbox": [-122.017388, 37.59063, -122.017388, 37.59063], "geometry": {"coordinates": [-122.017388, 37.59063], "type": "Point"}, "id": "16", "properties": {"2016": 1417816.0, "2017": 1362272.0, "2018": 1334889.0, "2019": 1306889.0, "2020": 347988.0, "2021": 248057.0, "2022": 413924.0, "2023": 503071.0, "2024": 262038.0, "Station": "Union City", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 7196944.0, "x": -122.017388, "y": 37.59063}, "type": "Feature"}, {"bbox": [-121.976608, 37.557465, -121.976608, 37.557465], "geometry": {"coordinates": [-121.976608, 37.557465], "type": "Point"}, "id": "17", "properties": {"2016": 2684544.0, "2017": 2145294.0, "2018": 1859304.0, "2019": 1623878.0, "2020": 409438.0, "2021": 257852.0, "2022": 444337.0, "2023": 556271.0, "2024": 286130.0, "Station": "Fremont", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10267048.0, "x": -121.976608, "y": 37.557465}, "type": "Feature"}, {"bbox": [-122.029095, 37.973737, -122.029095, 37.973737], "geometry": {"coordinates": [-122.029095, 37.973737], "type": "Point"}, "id": "18", "properties": {"2016": 1807737.0, "2017": 1725107.0, "2018": 1645777.0, "2019": 1569535.0, "2020": 499273.0, "2021": 403332.0, "2022": 593500.0, "2023": 689318.0, "2024": 363573.0, "Station": "Concord", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9297152.0, "x": -122.029095, "y": 37.973737}, "type": "Feature"}, {"bbox": [-122.056012, 37.9284680000001, -122.056012, 37.9284680000001], "geometry": {"coordinates": [-122.056012, 37.9284680000001], "type": "Point"}, "id": "19", "properties": {"2016": 2110440.0, "2017": 2082266.0, "2018": 2094487.0, "2019": 2051681.0, "2020": 518154.0, "2021": 325878.0, "2022": 543721.0, "2023": 630205.0, "2024": 339752.0, "Station": "Pleasant Hill/Contra Costa Centre", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10696584.0, "x": -122.056012, "y": 37.928468}, "type": "Feature"}, {"bbox": [-122.067527, 37.905522, -122.067527, 37.905522], "geometry": {"coordinates": [-122.067527, 37.905522], "type": "Point"}, "id": "20", "properties": {"2016": 2111294.0, "2017": 2064841.0, "2018": 1958681.0, "2019": 1854563.0, "2020": 476359.0, "2021": 361007.0, "2022": 615004.0, "2023": 736467.0, "2024": 405189.0, "Station": "Walnut Creek", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 10583405.0, "x": -122.067527, "y": 37.905522}, "type": "Feature"}, {"bbox": [-122.12463, 37.893176, -122.12463, 37.893176], "geometry": {"coordinates": [-122.12463, 37.893176], "type": "Point"}, "id": "21", "properties": {"2016": 1113066.0, "2017": 1034077.0, "2018": 996431.0, "2019": 988941.0, "2020": 240161.0, "2021": 177765.0, "2022": 332219.0, "2023": 415269.0, "2024": 228320.0, "Station": "Lafayette", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5526249.0, "x": -122.12463, "y": 37.893176}, "type": "Feature"}, {"bbox": [-122.183791, 37.878361, -122.183791, 37.878361], "geometry": {"coordinates": [-122.183791, 37.878361], "type": "Point"}, "id": "22", "properties": {"2016": 908541.0, "2017": 874873.0, "2018": 860979.0, "2019": 860696.0, "2020": 188453.0, "2021": 132962.0, "2022": 254613.0, "2023": 319875.0, "2024": 175280.0, "Station": "Orinda", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4576272.0, "x": -122.183791, "y": 37.878361}, "type": "Feature"}, {"bbox": [-122.251371, 37.844702, -122.251371, 37.844702], "geometry": {"coordinates": [-122.251371, 37.844702], "type": "Point"}, "id": "23", "properties": {"2016": 1836575.0, "2017": 1752034.0, "2018": 1657006.0, "2019": 1621172.0, "2020": 385858.0, "2021": 305861.0, "2022": 558261.0, "2023": 678017.0, "2024": 372105.0, "Station": "Rockridge", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9166889.0, "x": -122.251371, "y": 37.844702}, "type": "Feature"}, {"bbox": [-122.29514, 37.804872, -122.29514, 37.804872], "geometry": {"coordinates": [-122.29514, 37.804872], "type": "Point"}, "id": "24", "properties": {"2016": 2201645.0, "2017": 2196793.0, "2018": 2187519.0, "2019": 2149300.0, "2020": 655434.0, "2021": 536148.0, "2022": 846159.0, "2023": 953988.0, "2024": 519493.0, "Station": "West Oakland", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 12246479.0, "x": -122.29514, "y": 37.804872}, "type": "Feature"}, {"bbox": [-122.39702, 37.792874, -122.39702, 37.792874], "geometry": {"coordinates": [-122.39702, 37.792874], "type": "Point"}, "id": "25", "properties": {"2016": 13742439.0, "2017": 13342721.0, "2018": 13375346.0, "2019": 13394563.0, "2020": 3089815.0, "2021": 1883339.0, "2022": 3858339.0, "2023": 4629155.0, "2024": 2417013.0, "Station": "Embarcadero", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 69732730.0, "x": -122.39702, "y": 37.792874}, "type": "Feature"}, {"bbox": [-122.401066, 37.789405, -122.401066, 37.789405], "geometry": {"coordinates": [-122.401066, 37.789405], "type": "Point"}, "id": "26", "properties": {"2016": 12789852.0, "2017": 12278501.0, "2018": 12338626.0, "2019": 12265311.0, "2020": 2975687.0, "2021": 1744256.0, "2022": 3163628.0, "2023": 3790307.0, "2024": 1963786.0, "Station": "Montgomery St.", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 63309954.0, "x": -122.401066, "y": 37.789405}, "type": "Feature"}, {"bbox": [-122.407974, 37.7844710000001, -122.407974, 37.7844710000001], "geometry": {"coordinates": [-122.407974, 37.7844710000001], "type": "Point"}, "id": "27", "properties": {"2016": 9470204.0, "2017": 8822103.0, "2018": 8371269.0, "2019": 8050643.0, "2020": 2171918.0, "2021": 1906781.0, "2022": 3094313.0, "2023": 3533817.0, "2024": 1713663.0, "Station": "Powell St.", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 47134711.0, "x": -122.407974, "y": 37.784471}, "type": "Feature"}, {"bbox": [-122.414123, 37.779732, -122.414123, 37.779732], "geometry": {"coordinates": [-122.414123, 37.779732], "type": "Point"}, "id": "28", "properties": {"2016": 6969717.0, "2017": 6835716.0, "2018": 6586859.0, "2019": 6599521.0, "2020": 1873634.0, "2021": 1397805.0, "2022": 2250908.0, "2023": 2542875.0, "2024": 1305871.0, "Station": "Civic Center/UN Plaza", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 36362906.0, "x": -122.414123, "y": 37.779732}, "type": "Feature"}, {"bbox": [-122.419694, 37.7650620000001, -122.419694, 37.7650620000001], "geometry": {"coordinates": [-122.419694, 37.7650620000001], "type": "Point"}, "id": "29", "properties": {"2016": 4038659.0, "2017": 3846577.0, "2018": 3714485.0, "2019": 3825818.0, "2020": 1140212.0, "2021": 945080.0, "2022": 1510328.0, "2023": 1712724.0, "2024": 877303.0, "Station": "16th St. Mission", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 21611186.0, "x": -122.419694, "y": 37.765062}, "type": "Feature"}, {"bbox": [-122.418143, 37.7524700000001, -122.418143, 37.7524700000001], "geometry": {"coordinates": [-122.418143, 37.7524700000001], "type": "Point"}, "id": "30", "properties": {"2016": 4009740.0, "2017": 3728202.0, "2018": 3646040.0, "2019": 3588288.0, "2020": 1077857.0, "2021": 920558.0, "2022": 1445506.0, "2023": 1629392.0, "2024": 847821.0, "Station": "24th St. Mission", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 20893404.0, "x": -122.418143, "y": 37.75247}, "type": "Feature"}, {"bbox": [-122.433817, 37.733064, -122.433817, 37.733064], "geometry": {"coordinates": [-122.433817, 37.733064], "type": "Point"}, "id": "31", "properties": {"2016": 2259398.0, "2017": 2143717.0, "2018": 2108780.0, "2019": 2060603.0, "2020": 577239.0, "2021": 443378.0, "2022": 756176.0, "2023": 908442.0, "2024": 464590.0, "Station": "Glen Park", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11722323.0, "x": -122.433817, "y": 37.733064}, "type": "Feature"}, {"bbox": [-122.447506, 37.721585, -122.447506, 37.721585], "geometry": {"coordinates": [-122.447506, 37.721585], "type": "Point"}, "id": "32", "properties": {"2016": 3245209.0, "2017": 2980014.0, "2018": 2966631.0, "2019": 2868862.0, "2020": 891021.0, "2021": 667088.0, "2022": 1010854.0, "2023": 1110749.0, "2024": 562801.0, "Station": "Balboa Park", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 16303229.0, "x": -122.447506, "y": 37.721585}, "type": "Feature"}, {"bbox": [-122.469081, 37.7061210000001, -122.469081, 37.7061210000001], "geometry": {"coordinates": [-122.469081, 37.7061210000001], "type": "Point"}, "id": "33", "properties": {"2016": 2853826.0, "2017": 2608041.0, "2018": 2715913.0, "2019": 2712010.0, "2020": 799149.0, "2021": 623954.0, "2022": 1057073.0, "2023": 1250651.0, "2024": 653187.0, "Station": "Daly City", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 15273804.0, "x": -122.469081, "y": 37.706121}, "type": "Feature"}, {"bbox": [-122.466233, 37.684638, -122.466233, 37.684638], "geometry": {"coordinates": [-122.466233, 37.684638], "type": "Point"}, "id": "34", "properties": {"2016": 1291995.0, "2017": 1213757.0, "2018": 1187441.0, "2019": 1183754.0, "2020": 344092.0, "2021": 254499.0, "2022": 405084.0, "2023": 425948.0, "2024": 213582.0, "Station": "Colma", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 6520152.0, "x": -122.466233, "y": 37.684638}, "type": "Feature"}, {"bbox": [-122.075602, 37.690746, -122.075602, 37.690746], "geometry": {"coordinates": [-122.075602, 37.690746], "type": "Point"}, "id": "35", "properties": {"2016": 876876.0, "2017": 830686.0, "2018": 820747.0, "2019": 798389.0, "2020": 221017.0, "2021": 168656.0, "2022": 288300.0, "2023": 332188.0, "2024": 173738.0, "Station": "Castro Valley", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4510597.0, "x": -122.075602, "y": 37.690746}, "type": "Feature"}, {"bbox": [-121.899179, 37.701687, -121.899179, 37.701687], "geometry": {"coordinates": [-121.899179, 37.701687], "type": "Point"}, "id": "36", "properties": {"2016": 2381974.0, "2017": 2357299.0, "2018": 2360228.0, "2019": 2323169.0, "2020": 562720.0, "2021": 376708.0, "2022": 664718.0, "2023": 829752.0, "2024": 431687.0, "Station": "Dublin/Pleasanton", "__folium_color": "#D62728", "ridership_group": "Busiest", "sum": 12288255.0, "x": -121.899179, "y": 37.701687}, "type": "Feature"}, {"bbox": [-122.024653, 38.0031930000001, -122.024653, 38.0031930000001], "geometry": {"coordinates": [-122.024653, 38.0031930000001], "type": "Point"}, "id": "37", "properties": {"2016": 784048.0, "2017": 731675.0, "2018": 644466.0, "2019": 537947.0, "2020": 141416.0, "2021": 97242.0, "2022": 152426.0, "2023": 166875.0, "2024": 85406.0, "Station": "North Concord/Martinez", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 3341501.0, "x": -122.024653, "y": 38.003193}, "type": "Feature"}, {"bbox": [-121.945154, 38.0189140000001, -121.945154, 38.0189140000001], "geometry": {"coordinates": [-121.945154, 38.0189140000001], "type": "Point"}, "id": "38", "properties": {"2016": 1851295.0, "2017": 1890651.0, "2018": 1433101.0, "2019": 1089440.0, "2020": 375312.0, "2021": 324302.0, "2022": 456986.0, "2023": 513285.0, "2024": 285676.0, "Station": "Pittsburg/Bay Point", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 8220048.0, "x": -121.945154, "y": 38.018914}, "type": "Feature"}, {"bbox": [-122.44396, 37.6642450000001, -122.44396, 37.6642450000001], "geometry": {"coordinates": [-122.44396, 37.6642450000001], "type": "Point"}, "id": "39", "properties": {"2016": 1071306.0, "2017": 1000296.0, "2018": 961062.0, "2019": 941881.0, "2020": 268041.0, "2021": 199974.0, "2022": 336618.0, "2023": 382451.0, "2024": 193857.0, "Station": "South San Francisco", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5355486.0, "x": -122.44396, "y": 37.664245}, "type": "Feature"}, {"bbox": [-122.416287, 37.637761, -122.416287, 37.637761], "geometry": {"coordinates": [-122.416287, 37.637761], "type": "Point"}, "id": "40", "properties": {"2016": 1176933.0, "2017": 1090925.0, "2018": 1062017.0, "2019": 1041499.0, "2020": 299618.0, "2021": 238255.0, "2022": 378141.0, "2023": 416403.0, "2024": 221524.0, "Station": "San Bruno", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5925315.0, "x": -122.416287, "y": 37.637761}, "type": "Feature"}, {"bbox": [-122.392409, 37.6159660000001, -122.392409, 37.6159660000001], "geometry": {"coordinates": [-122.392409, 37.6159660000001], "type": "Point"}, "id": "41", "properties": {"2016": 2146908.0, "2017": 2068258.0, "2018": 1951957.0, "2019": 1886817.0, "2020": 424953.0, "2021": 488150.0, "2022": 987316.0, "2023": 1099257.0, "2024": 521301.0, "Station": "San Francisco Int\u0027l Airport", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 11574917.0, "x": -122.392409, "y": 37.615966}, "type": "Feature"}, {"bbox": [-122.386702, 37.600271, -122.386702, 37.600271], "geometry": {"coordinates": [-122.386702, 37.600271], "type": "Point"}, "id": "42", "properties": {"2016": 2009082.0, "2017": 1882529.0, "2018": 1785308.0, "2019": 1710459.0, "2020": 380915.0, "2021": 238659.0, "2022": 486593.0, "2023": 600617.0, "2024": 268507.0, "Station": "Millbrae", "__folium_color": "#3B7EA1", "ridership_group": "Medium", "sum": 9362669.0, "x": -122.386702, "y": 37.600271}, "type": "Feature"}, {"bbox": [-121.92824, 37.699756, -121.92824, 37.699756], "geometry": {"coordinates": [-121.92824, 37.699756], "type": "Point"}, "id": "43", "properties": {"2016": 1097262.0, "2017": 1060673.0, "2018": 1056257.0, "2019": 1014185.0, "2020": 241810.0, "2021": 158182.0, "2022": 281931.0, "2023": 352723.0, "2024": 179944.0, "Station": "West Dublin/Pleasanton", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 5442967.0, "x": -121.92824, "y": 37.699756}, "type": "Feature"}, {"bbox": [-122.212191, 37.713238, -122.212191, 37.713238], "geometry": {"coordinates": [-122.212191, 37.713238], "type": "Point"}, "id": "44", "properties": {"2016": 475497.0, "2017": 460960.0, "2018": 438543.0, "2019": 398214.0, "2020": 79483.0, "2021": 116225.0, "2022": 197313.0, "2023": 195800.0, "2024": 95206.0, "Station": "Oakland Airport", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 2457241.0, "x": -122.212191, "y": 37.713238}, "type": "Feature"}, {"bbox": [-121.939313, 37.502171, -121.939313, 37.502171], "geometry": {"coordinates": [-121.939313, 37.502171], "type": "Point"}, "id": "45", "properties": {"2016": 0.0, "2017": 646531.0, "2018": 1012288.0, "2019": 1234898.0, "2020": 282110.0, "2021": 135854.0, "2022": 273007.0, "2023": 333419.0, "2024": 163558.0, "Station": "Warm Springs/South Fremont", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 4081665.0, "x": -121.939313, "y": 37.502171}, "type": "Feature"}, {"bbox": [-121.889259421, 38.016903568, -121.889259421, 38.016903568], "geometry": {"coordinates": [-121.889259421, 38.016903568], "type": "Point"}, "id": "46", "properties": {"2016": null, "2017": null, "2018": 165104.0, "2019": 319904.0, "2020": 127532.0, "2021": 111594.0, "2022": 143566.0, "2023": 148255.0, "2024": 65124.0, "Station": "Pittsburg Center", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 1081079.0, "x": -121.889259421, "y": 38.016903568}, "type": "Feature"}, {"bbox": [-121.779916466, 37.995295013, -121.779916466, 37.995295013], "geometry": {"coordinates": [-121.779916466, 37.995295013], "type": "Point"}, "id": "47", "properties": {"2016": null, "2017": null, "2018": 493108.0, "2019": 827471.0, "2020": 285483.0, "2021": 298639.0, "2022": 453839.0, "2023": 491670.0, "2024": 233500.0, "Station": "Antioch Station", "__folium_color": "#FDB515", "ridership_group": "Less busy", "sum": 3083710.0, "x": -121.779916466, "y": 37.995295013}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_f5d268246eb38c4572f3818ba5efe9d2.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Station", "ridership_group", "sum"];
+    let aliases = ["Station", "ridership_group", "sum"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_f5d268246eb38c4572f3818ba5efe9d2.addTo(map_77cb40fa029e897bcd0df9d8bcebc2b7);
+        
+    
+            var tile_layer_9cf3328ad936f7a8667a307fee198dc7 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 16,
+  "maxNativeZoom": 16,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9cf3328ad936f7a8667a307fee198dc7.addTo(map_77cb40fa029e897bcd0df9d8bcebc2b7);
+        
+</script>
+</html>
